@@ -485,4 +485,156 @@ function drawHist(){
   const md=Math.max(1,...dias.map(d=>d.n));
   const chart=dias.map(d=>`<div class="day"><b>${d.n}</b><div class="bx" style="height:${d.n/md*85}%"></div><span>${d.l}</span></div>`).join('');
   const rows=L.map(h=>`<tr><td>${new Date(h.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(h.analista)}</td><td><span class="plate">${esc(h.placa)}</span>${cnt[h.placa]>1?`<span class="rep">${cnt[h.placa]}x</span>`:''}</td><td>${esc(h.motorista)}</td><td>${esc(h.regional||'—')}</td><td>${esc(h.checklist_nome)}</td><td>${esc(h.tipo_embarque||'—')}</td><td><span class="res ${rcls(h.resultado)}">${esc(h.resultado)}${h.divergencias?' · '+h.divergencias+' div.':''}</span></td></tr>`).join('');
-  $('hist-body').innerHTML=`<div class="kpis"><div class="kpi"><div class="v">${tot}</div><div class="l">Análises</div></div><d
+  $('hist-body').innerHTML=`<div class="kpis"><div class="kpi"><div class="v">${tot}</div><div class="l">Análises</div></div><div class="kpi"><div class="v" style="color:var(--green)">${apt}</div><div class="l">Aptas</div></div><div class="kpi"><div class="v" style="color:var(--red)">${nao}</div><div class="l">Não aptas / não indicadas</div></div><div class="kpi"><div class="v">${pls}</div><div class="l">Placas distintas</div></div></div>
+  <div class="two"><div class="card"><div class="ct">Placas por analista <span class="meta" style="font-weight:400">(verde apto · vermelho demais)</span></div><div class="pad">${bars}</div></div>
+  <div class="card"><div class="ct">Análises por dia (7 dias)</div><div class="pad"><div class="days">${chart}</div></div></div></div>
+  <div class="card"><div class="ct" style="padding-bottom:10px">Placas analisadas <span class="meta" style="font-weight:400">· "2x" = placa analisada mais de uma vez</span></div>
+  ${tot?`<div class="scroll"><table><thead><tr><th>Data</th><th>Analista</th><th>Placa</th><th>Motorista</th><th>Regional</th><th>Checklist</th><th>Tipo</th><th>Resultado</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">Nenhuma análise no filtro selecionado.</div>'}</div>`;
+}
+
+/* ---------- ADMIN: analistas e regionais ---------- */
+function drawChips(){$('chips').innerHTML=ANALISTAS.map(a=>`<span class="chip">${esc(a.nome)}<button onclick="delAn('${a.id}')">✕</button></span>`).join('')||'<span class="meta">Nenhum analista</span>';}
+async function addAn(){
+  const v=$('novo-an').value.trim();if(!v)return;
+  if(ANALISTAS.some(a=>a.nome.toLowerCase()===v.toLowerCase()))return toast('Analista já cadastrado','error');
+  try{const r=await api('analistas',{method:'POST',prefer:'return=representation',body:JSON.stringify({nome:v})});ANALISTAS.push(r[0]);ANALISTAS.sort((a,b)=>a.nome.localeCompare(b.nome));$('novo-an').value='';drawChips();populateSelects();toast('Analista adicionado');}
+  catch(e){toast('Erro ao adicionar analista','error');}
+}
+async function delAn(id){
+  if(!confirm('Remover este analista? O histórico dele é mantido.'))return;
+  try{await api(`analistas?id=eq.${eq(id)}`,{method:'DELETE'});ANALISTAS=ANALISTAS.filter(a=>a.id!==id);drawChips();populateSelects();}
+  catch(e){toast('Erro ao remover','error');}
+}
+function drawRegs(){$('regs').innerHTML=REGIONAIS.map(r=>`<span class="chip">${esc(r.nome)}<button onclick="delReg('${r.id}')">✕</button></span>`).join('')||'<span class="meta">Nenhuma regional</span>';}
+async function addReg(){
+  const v=$('novo-reg').value.trim();if(!v)return;
+  if(REGIONAIS.some(r=>r.nome.toLowerCase()===v.toLowerCase()))return toast('Regional já cadastrada','error');
+  try{const r=await api('regionais',{method:'POST',prefer:'return=representation',body:JSON.stringify({nome:v})});REGIONAIS.push(r[0]);REGIONAIS.sort((a,b)=>a.nome.localeCompare(b.nome));$('novo-reg').value='';drawRegs();populateSelects();toast('Regional adicionada');}
+  catch(e){toast('Erro ao adicionar (rode o SQL das regionais)','error');}
+}
+async function delReg(id){
+  if(!confirm('Remover esta regional? O histórico é mantido.'))return;
+  try{await api(`regionais?id=eq.${eq(id)}`,{method:'DELETE'});REGIONAIS=REGIONAIS.filter(r=>r.id!==id);drawRegs();populateSelects();}
+  catch(e){toast('Erro ao remover','error');}
+}
+
+/* ---------- ADMIN: checklists ---------- */
+function renderSidebar(){
+  const g=[...new Set(DB.map(p=>p.grupo))].sort();let h='';
+  g.forEach(x=>{h+=`<div class="gt">${esc(x)}</div>`;DB.filter(p=>p.grupo===x).forEach(p=>{h+=`<div class="pgr${currentPGRId===p.id?' act':''}" onclick="selectPGR('${esc(p.id)}')"><span>${esc(p.nome)}</span><span class="cnt">${(p.itens||[]).length}</span></div>`;});});
+  $('pgr-list').innerHTML=h||'<div class="meta">Nenhum checklist ainda</div>';
+}
+function selectPGR(id){currentPGRId=id;renderSidebar();renderEditor();}
+function curPGR(){return DB.find(p=>p.id===currentPGRId);}
+function renderEditor(){
+  const pgr=curPGR();
+  if(!pgr){$('editor').innerHTML='<div class="eempty">Selecione um checklist para editar.</div>';return;}
+  pgr.itens=pgr.itens||[];
+  const go=[...new Set(DB.map(p=>p.grupo))].map(g=>`<option${g===pgr.grupo?' selected':''}>${esc(g)}</option>`).join('');
+  $('editor').innerHTML=`<div class="card"><div class="ehead"><input class="etitle" id="e-nome" value="${esc(pgr.nome)}" placeholder="Nome do checklist">
+  <select id="e-grupo" style="width:auto">${go}<option value="__novo__">+ Novo grupo...</option></select>
+  <button class="btn3" id="save-btn" onclick="salvarPGR()">Salvar</button><button class="btn2" style="color:var(--red)" onclick="deletarPGR()">🗑</button></div>
+  <div style="padding:10px 20px;border-bottom:1px solid var(--border)"><input id="e-obs" value="${esc(pgr.obs||'')}" placeholder="Observação / alerta para analistas"></div>
+  <div id="itens">${pgr.itens.map(itemEd).join('')}</div>
+  <button class="addi" onclick="adicionarItem()">+ Adicionar item ao checklist</button></div>`;
+}
+function itemEd(i){
+  const c=catDe(i);
+  return `<div class="ie" id="ie-${i.id}"><div class="f">
+  <div class="r"><input value="${esc(i.nome)}" placeholder="Nome do item" oninput="uif('${i.id}','nome',this.value)">
+   <select class="sm" style="width:auto" onchange="uif('${i.id}','tipo',this.value)"><option value="obrigatorio"${i.tipo==='obrigatorio'?' selected':''}>Obrigatório</option><option value="condicional"${i.tipo==='condicional'?' selected':''}>Condicional</option><option value="isento"${i.tipo==='isento'?' selected':''}>Isento</option></select>
+   <button class="xbtn" onclick="deletarItem('${i.id}')">✕</button></div>
+  <input class="sm" value="${esc(i.desc||'')}" placeholder="Orientação para o analista" oninput="uif('${i.id}','desc',this.value)">
+  <div class="r"><select class="sm" style="width:230px" onchange="setCat('${i.id}',this.value)"><option value="doc"${c==='doc'?' selected':''}>Pendência documental</option><option value="risco"${c==='risco'?' selected':''}>Observação de risco</option><option value="neg"${c==='neg'?' selected':''}>Negativa de cadastro</option></select>
+   ${c==='doc'?`<input class="sm" value="${esc(motivosDe(i).join(', '))}" placeholder="Motivos de divergência, separados por vírgula" oninput="ulist('${i.id}','motivos',this.value)">`:''}</div>
+  ${c==='neg'?`<div class="lab">Opções quando Consta (todas relevantes)</div><input class="sm" value="${esc(opcConsta(i).join(', '))}" placeholder="Ex: Processo judicial, Boletim de ocorrência" oninput="ulist('${i.id}','opcConsta',this.value)">`:''}
+  ${i.tipo!=='isento'&&c!=='risco'?`<div class="lab">Opções quando Conforme (o analista é obrigado a escolher uma)</div><input class="sm" value="${esc(opcOk(i).join(', '))}" placeholder="Ex: CRLV ${AY}, CRLV ${AY-1}" oninput="ulist('${i.id}','opcOk',this.value)">`:''}
+  <div><button class="btn2 sm" onclick="aplicarTodos('${i.id}')">Aplicar a todos os checklists</button></div>
+  </div></div>`;
+}
+function itOf(id){return curPGR()?.itens.find(i=>i.id===id);}
+function uif(id,k,v){const i=itOf(id);if(i)i[k]=v;}
+function ulist(id,k,v){const i=itOf(id);if(i)i[k]=lst(v);}
+function setCat(id,v){const i=itOf(id);if(!i)return;i.cat=v;const el=$('ie-'+id),d=document.createElement('div');d.innerHTML=itemEd(i);el.replaceWith(d.firstElementChild);}
+async function aplicarTodos(id){
+  const i=itOf(id);if(!i)return;
+  if(!confirm(`Copiar classificação e opções de "${nm(i)}" para os itens de mesmo nome em TODOS os checklists?`))return;
+  const cfg={cat:catDe(i),motivos:motivosDe(i),opcOk:opcOk(i),opcConsta:opcConsta(i)};
+  try{
+    for(const p of DB){
+      let ch=p.id===currentPGRId;
+      (p.itens||[]).forEach(x=>{if(nm(x)===nm(i)&&x.id!==i.id){Object.assign(x,JSON.parse(JSON.stringify(cfg)));ch=true;}});
+      if(ch)await dbUpdate(p.id,{itens:p.itens,atualizado_em:new Date().toISOString()});
+    }
+    DB=await dbGet();renderSidebar();renderEditor();toast('Aplicado a todos os checklists');
+  }catch(e){toast('Erro ao aplicar: '+e.message,'error');}
+}
+async function salvarPGR(){
+  const pgr=curPGR();if(!pgr)return;
+  const btn=$('save-btn');btn.disabled=true;btn.textContent='Salvando...';
+  pgr.nome=$('e-nome').value;pgr.obs=$('e-obs').value;
+  const gs=$('e-grupo').value;
+  if(gs==='__novo__'){const ng=prompt('Nome do novo grupo:');if(ng)pgr.grupo=ng;}else pgr.grupo=gs;
+  try{
+    await dbUpdate(pgr.id,{nome:pgr.nome,grupo:pgr.grupo,obs:pgr.obs,itens:pgr.itens,atualizado_em:new Date().toISOString()});
+    DB=await dbGet();
+    setSync('ok',`✓ Salvo às ${new Date().toLocaleTimeString('pt-BR')} — ${DB.length} checklist(s)`);
+    toast('Checklist salvo e sincronizado com todos os analistas!');
+    renderSidebar();populateSelects();renderEditor();
+  }catch(e){toast('Erro ao salvar: '+e.message,'error');setSync('error','⚠ Erro ao salvar');btn.disabled=false;btn.textContent='Salvar';}
+}
+async function deletarPGR(){
+  const pgr=curPGR();
+  if(!pgr||!confirm(`Excluir "${pgr.nome}"?\n\nEsta ação não pode ser desfeita.`))return;
+  try{
+    await dbDelete(pgr.id);DB=DB.filter(p=>p.id!==currentPGRId);currentPGRId=null;
+    renderSidebar();populateSelects();$('editor').innerHTML='<div class="eempty">Checklist excluído com sucesso.</div>';
+    toast('Checklist excluído.');setSync('ok',`✓ Sincronizado — ${DB.length} checklist(s)`);
+  }catch(e){toast('Erro ao excluir: '+e.message,'error');}
+}
+function adicionarItem(){
+  const pgr=curPGR();if(!pgr)return;
+  const ni={id:iuid(),nome:'',desc:'',tipo:'obrigatorio',cat:'doc'};pgr.itens.push(ni);
+  const d=document.createElement('div');d.innerHTML=itemEd(ni);$('itens').appendChild(d.firstElementChild);
+  $('ie-'+ni.id).querySelector('input').focus();
+}
+function deletarItem(id){const pgr=curPGR();if(!pgr)return;pgr.itens=pgr.itens.filter(i=>i.id!==id);$('ie-'+id)?.remove();}
+function abrirModal(){['m-nome','m-grupo','m-obs'].forEach(i=>$(i).value='');$('m-nova').classList.add('open');$('m-nome').focus();}
+function fecharModal(){$('m-nova').classList.remove('open');}
+async function criarPGR(){
+  const nome=$('m-nome').value.trim(),grupo=$('m-grupo').value.trim();
+  if(!nome||!grupo)return toast('Informe nome e grupo','error');
+  try{
+    const r=await dbInsert({id:uid(),nome,grupo,obs:$('m-obs').value.trim(),itens:[]});
+    DB=await dbGet();currentPGRId=r[0].id;fecharModal();renderSidebar();populateSelects();renderEditor();toast('Checklist criado');
+  }catch(e){toast('Erro ao criar: '+e.message,'error');}
+}
+
+/* ---------- backup ---------- */
+function exportar(){
+  const d={versao:1,gerado_em:new Date().toISOString(),checklists:DB,analistas:ANALISTAS.map(a=>a.nome),regionais:REGIONAIS.map(r=>r.nome)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
+  a.download='crivo-gr-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
+}
+async function importar(inp){
+  const f=inp.files[0];if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    const cl=Array.isArray(d)?d:(d.checklists||[]);
+    if(cl.length){
+      const rows=cl.map(c=>({id:c.id||uid(),nome:c.nome,grupo:c.grupo,obs:c.obs||'',itens:c.itens||[]}));
+      await api('checklists',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:JSON.stringify(rows)});
+    }
+    const novos=(arr,atual)=>(arr||[]).map(x=>typeof x==='string'?x:x.nome).filter(n=>n&&!atual.some(a=>a.nome.toLowerCase()===n.toLowerCase())).map(nome=>({nome}));
+    const na=novos(d.analistas,ANALISTAS),nr=novos(d.regionais,REGIONAIS);
+    if(na.length)await api('analistas',{method:'POST',prefer:'return=minimal',body:JSON.stringify(na)});
+    if(nr.length)await api('regionais',{method:'POST',prefer:'return=minimal',body:JSON.stringify(nr)});
+    toast('Backup importado');inp.value='';
+    await init();renderSidebar();drawChips();drawRegs();
+  }catch(e){toast('Erro ao importar: '+e.message,'error');}
+}
+
+init();
+</script>
+</body>
+</html>
