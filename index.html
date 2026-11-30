@@ -2,51 +2,60 @@
 <html lang="pt-BR">
 <head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crivo GR — Transpanorama</title>
 <style>
-:root{--red:#7B1C1C;--red-mid:#9B2A2A;--red-light:#FCEBEB;--red-border:#F5BABA;--green:#2D6A2D;--green-light:#EAF5EA;--warn:#854F0B;--warn-light:#FAEEDA;--bg:#F6F4F1;--surface:#fff;--surface2:#FAFAF8;--border:#E5E0D8;--border2:#D8D0C8;--text:#1C1A18;--text2:#5A5550;--text3:#9A9590;--shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06)}
+:root{--red:#7B1C1C;--red-mid:#9B2A2A;--red-light:#FCEBEB;--red-border:#F5BABA;--gold:#B8860B;--green:#2D6A2D;--green-light:#EAF5EA;--blue:#1A4F8A;--blue-light:#E8F1FB;--warn:#854F0B;--warn-light:#FAEEDA;--warn-border:#F0C080;--bg:#F6F4F1;--surface:#FFF;--surface2:#FAFAF8;--border:#E5E0D8;--border2:#D8D0C8;--text:#1C1A18;--text2:#5A5550;--text3:#9A9590;--r:10px;--rs:6px;--rl:16px;--shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:13px}
-.topbar{background:var(--red);padding:0 24px;height:52px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+body{font-family:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:13px}
+.topbar{background:var(--red);padding:0 24px;height:52px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .logo{color:#fff;font-weight:700;font-size:15px}
-.sub{color:rgba(255,255,255,.6);font-size:12px}
+.sep{width:1px;height:20px;background:rgba(255,255,255,.2)}
+.sub{color:rgba(255,255,255,.65);font-size:12px}
 .modes{display:flex;gap:2px;margin-left:auto;background:rgba(0,0,0,.2);border-radius:6px;padding:3px}
 .modes button{padding:5px 14px;border-radius:4px;font-size:12px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.75);font-family:inherit}
 .modes button.on{background:#fff;color:var(--red)}
-.wrap{max-width:900px;margin:0 auto;padding:28px 20px}
-.wrap.wide{max-width:1100px}
+.sync{padding:6px 24px;font-size:11px;display:flex;align-items:center;gap:8px}
+.s-ok{background:#1a3a1a;color:#a8d5a8}.s-error{background:#3a1a1a;color:#f5baba}.s-loading{background:#1a2a3a;color:#a0c0e8}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.dot.pulse{animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px}.wrap.wide{max-width:1120px}
 h1{font-size:22px;font-weight:700;margin-bottom:4px}
 .psub{font-size:14px;color:var(--text2);margin-bottom:22px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
 .pad{padding:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g{display:flex;flex-direction:column;gap:6px}
 .g label{font-size:12px;font-weight:500;color:var(--text2)}
-select,input,textarea{width:100%;border:1px solid var(--border2);border-radius:6px;padding:9px 12px;font-size:13px;font-family:inherit;color:var(--text);background:#fff;outline:none}
+select,input,textarea{width:100%;border:1px solid var(--border2);border-radius:var(--rs);padding:9px 12px;font-size:13px;font-family:inherit;color:var(--text);background:#fff;outline:none}
 select:focus,input:focus,textarea:focus{border-color:var(--red)}
 .req{color:var(--red)}
-.btn{width:100%;margin-top:14px;padding:11px;background:var(--red);color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn{width:100%;margin-top:14px;padding:11px;background:var(--red);color:#fff;border:none;border-radius:var(--rs);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--red-mid)}
-.btn2{padding:9px 16px;background:#fff;border:1px solid var(--border2);border-radius:6px;font-weight:600;cursor:pointer;font-family:inherit;font-size:13px}
-.btn3{padding:9px 16px;background:var(--text);color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;font-family:inherit;font-size:13px}
+.btn2{padding:9px 16px;background:#fff;border:1px solid var(--border2);border-radius:var(--rs);font-weight:600;cursor:pointer;font-family:inherit;font-size:13px;color:var(--text)}
+.btn3{padding:9px 16px;background:var(--text);color:#fff;border:none;border-radius:var(--rs);font-weight:600;cursor:pointer;font-family:inherit;font-size:13px}
 .head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.badge{background:var(--red-light);color:var(--red);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px}
+.badge{background:var(--red-light);color:var(--red);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;margin-left:6px}
 .meta{font-size:12px;color:var(--text3)}
 .prog{padding:10px 20px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
 .pbg{flex:1;height:6px;background:var(--border);border-radius:999px;overflow:hidden}
 .pf{height:6px;border-radius:999px;transition:all .3s}
-.alert{padding:10px 20px;background:var(--warn-light);color:var(--warn);font-size:12px;border-bottom:1px solid #F0C080}
+.alert{padding:10px 20px;background:var(--warn-light);color:var(--warn);font-size:12px;border-bottom:1px solid var(--warn-border)}
 .item{padding:12px 20px;border-bottom:1px solid var(--border)}
 .item.err{background:#FFF4F4;border-left:3px solid var(--red)}
-.item .row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
-.item .info{flex:1;min-width:220px}
+.row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.info{flex:1;min-width:220px}
 .nm{font-weight:600}
-.ds{font-size:12px;color:var(--text2);margin-top:2px}
-.tag{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase}
-.t-obr{background:var(--red-light);color:var(--red)}.t-isen{background:#E8F1FB;color:#1A4F8A}.t-cond{background:var(--warn-light);color:var(--warn)}
+.ds{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.5}
+.tag{display:inline-block;margin-top:5px;margin-right:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase}
+.t-obr{background:var(--red-light);color:var(--red)}.t-isen{background:var(--blue-light);color:var(--blue)}.t-cond{background:var(--warn-light);color:var(--warn)}.t-int{background:#EEE;color:#555}.t-neg{background:#2B0F0F;color:#fff}
 .opts{display:inline-flex;border:1px solid var(--border2);border-radius:6px;overflow:hidden}
 .opts button{padding:7px 14px;border:none;background:#fff;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text2)}
 .opts button+button{border-left:1px solid var(--border2)}
-.opts .ok{background:var(--green);color:#fff}.opts .dv{background:var(--red);color:#fff}
+.opts .ok{background:var(--green);color:#fff}.opts .dv{background:var(--red);color:#fff}.opts .rk{background:var(--warn);color:#fff}
 .opts button:disabled{cursor:default;opacity:.85}
 .mots{margin-top:10px;padding:10px 12px;background:#fff;border:1px solid var(--red-border);border-radius:8px}
 .mots .lb{font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:8px}
@@ -57,29 +66,24 @@ select:focus,input:focus,textarea:focus{border-color:var(--red)}
 .oks{margin-top:10px;padding:10px 12px;background:var(--green-light);border:1px solid #A8D5A8;border-radius:8px}
 .oks .lb{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;margin-bottom:8px}
 .oks .mot.sel{background:var(--green);border-color:var(--green);color:#fff}
-.opts .rk{background:var(--warn);color:#fff}
-.risk{margin-top:10px;padding:10px 12px;background:var(--warn-light);border:1px solid #F0C080;border-radius:8px}
+.risk{margin-top:10px;padding:10px 12px;background:var(--warn-light);border:1px solid var(--warn-border);border-radius:8px}
 .risk .lb{font-size:11px;font-weight:700;color:var(--warn);text-transform:uppercase;margin-bottom:8px}
-.t-int{background:#EEE;color:#555}
-.t-neg{background:#2B0F0F;color:#fff}
-.foot{padding:14px 20px;background:var(--surface2);display:flex;gap:10px;flex-wrap:wrap}
-.foot .btn{margin:0;flex:1}
-pre{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.8;white-space:pre-wrap;padding:16px 20px}
-.nh{background:var(--text);color:#fff;padding:12px 20px;font-weight:600}
-/* dashboard */
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.filters .g{min-width:170px}
+.foot{padding:14px 20px;background:var(--surface2);border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap}
+.foot .btn{margin:0;flex:1;min-width:160px}
+pre{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.8;white-space:pre-wrap;word-break:break-word;padding:16px 20px}
+.nh{background:var(--text);color:#fff;padding:12px 20px;font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+/* histórico */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.filters .g{min-width:160px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
 .kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi .v{font-size:26px;font-weight:700}.kpi .l{font-size:12px;color:var(--text2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .ct{font-weight:700;padding:14px 20px 0}
 .bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;cursor:pointer}
-.bar-row .n{width:70px;font-weight:500}
+.bar-row .n{width:80px;font-weight:500}
 .bar-row .tr{flex:1;height:18px;background:var(--bg);border-radius:4px;overflow:hidden;display:flex}
 .bar-row .a{background:var(--green)}.bar-row .b{background:var(--red)}
-.bar-row .c{width:60px;text-align:right;color:var(--text2);font-size:12px}
-.bar-row:hover .n{color:var(--red)}
+.bar-row .c{width:70px;text-align:right;color:var(--text2);font-size:12px}
 .days{display:flex;align-items:flex-end;gap:8px;height:130px;padding:10px 0}
 .day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
 .day .bx{width:100%;background:var(--red);border-radius:4px 4px 0 0;min-height:2px}
@@ -89,32 +93,62 @@ th{position:sticky;top:0;background:var(--surface2);text-align:left;font-size:11
 td{padding:10px 14px;border-bottom:1px solid var(--border)}
 tr:hover td{background:var(--surface2)}
 .plate{font-family:ui-monospace,Consolas,monospace;font-weight:700;background:var(--bg);border:1px solid var(--border2);padding:2px 8px;border-radius:4px}
-.res{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
-.r-ok{background:var(--green-light);color:var(--green)}.r-no{background:var(--red-light);color:var(--red)}
+.res{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.r-ok{background:var(--green-light);color:var(--green)}.r-no{background:var(--red-light);color:var(--red)}.r-wa{background:var(--warn-light);color:var(--warn)}.r-ni{background:#2B0F0F;color:#fff}
 .rep{font-size:10px;background:var(--warn-light);color:var(--warn);padding:2px 6px;border-radius:999px;margin-left:6px;font-weight:700}
 .scroll{max-height:380px;overflow:auto}
-.chip{display:inline-flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--border2);border-radius:999px;padding:4px 6px 4px 12px;margin:0 6px 6px 0}
-.chip button{border:none;background:var(--red-light);color:var(--red);border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:11px}
 .empty{padding:30px;text-align:center;color:var(--text3)}
-.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:12px 18px;border-radius:6px;opacity:0;transform:translateY(60px);transition:all .3s;z-index:99}
-.toast.show{opacity:1;transform:none}
-.view{display:none}.view.on{display:block}
-.lg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center}
-.lgbox{background:#fff;border-radius:12px;padding:22px;width:320px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
-@media(max-width:700px){.grid,.two{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+/* admin */
+.admin{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 80px)}
+.side{background:var(--surface);border-right:1px solid var(--border);padding:20px;overflow-y:auto}
+.main{padding:24px;overflow-y:auto}
+.st{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text3);margin:18px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.st:first-child{margin-top:0}
+.gt{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text3);padding:10px 0 4px 4px}
+.pgr{padding:9px 12px;border-radius:var(--rs);cursor:pointer;font-weight:500;color:var(--text2);display:flex;justify-content:space-between;gap:6px;border:1px solid transparent}
+.pgr:hover{background:var(--bg)}.pgr.act{background:var(--red-light);color:var(--red);border-color:var(--red-border)}
+.cnt{font-size:10px;font-weight:600;color:var(--text3);background:var(--bg);padding:2px 7px;border-radius:999px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--border2);border-radius:999px;padding:4px 6px 4px 12px;margin:0 6px 6px 0;font-size:12px}
+.chip button{border:none;background:var(--red-light);color:var(--red);border-radius:50%;width:18px;height:18px;cursor:pointer;font-size:11px}
+.ehead{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.etitle{flex:1;min-width:180px;font-size:17px;font-weight:700;border:none!important;padding:4px 0!important}
+.ie{padding:14px 20px;border-bottom:1px solid var(--border)}
+.ie .f{display:flex;flex-direction:column;gap:7px}
+.ie .r{display:flex;gap:8px;align-items:center}
+.ie .lab{font-size:11px;font-weight:600;color:var(--text2);margin-top:2px}
+.sm{font-size:12px}
+.xbtn{width:30px;height:30px;border:1px solid var(--red-border);background:var(--red-light);color:var(--red);border-radius:var(--rs);cursor:pointer;flex-shrink:0}
+.addi{margin:12px 20px;padding:9px;border:1.5px dashed var(--border2);background:transparent;border-radius:var(--rs);color:var(--text3);cursor:pointer;font-family:inherit;width:calc(100% - 40px)}
+.addi:hover{border-color:var(--red);color:var(--red);background:var(--red-light)}
+.eempty{padding:48px;text-align:center;color:var(--text3);line-height:1.7}
+.ov{position:fixed;inset:0;background:rgba(246,244,241,.95);z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.ov.hide{display:none}
+.spin{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:12px 18px;border-radius:var(--rs);font-weight:500;z-index:999;opacity:0;transform:translateY(80px);transition:all .3s;max-width:340px}
+.toast.show{opacity:1;transform:none}.toast.error{background:#8a1c1c}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:12px;padding:22px;width:420px;max-width:95vw;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.mbox h3{font-size:16px}
+.mf{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.errc{background:#fff;border:1px solid var(--red-border);border-radius:var(--rl);padding:24px;text-align:center;margin:20px}
+@media(max-width:760px){.grid,.two{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.admin{grid-template-columns:1fr}.side{border-right:none;border-bottom:1px solid var(--border)}}
 </style>
 </head>
 <body>
+<div class="ov" id="loading"><div class="spin"></div><div style="font-size:14px;color:var(--text2);font-weight:500">Carregando Crivo GR...</div></div>
+
 <div class="topbar">
-  <div class="logo">🛡 Crivo GR — Transpanorama</div>
+  <div class="logo">🛡 Crivo GR — Transpanorama</div><div class="sep"></div>
   <span class="sub" id="sub">Modo Analista</span>
   <div class="modes">
-    <button class="on" onclick="go('analista',this)">Analista</button>
-    <button onclick="go('hist',this)">🔒 Histórico</button>
-    <button onclick="go('admin',this)">🔒 Admin</button>
+    <button class="on" onclick="setMode('analista',this)">Analista</button>
+    <button onclick="setMode('hist',this)">🔒 Histórico</button>
+    <button onclick="setMode('admin',this)">🔒 Admin</button>
     <button id="sair" style="display:none" onclick="sair()">Sair</button>
   </div>
 </div>
+<div class="sync s-loading" id="sync"><div class="dot pulse" id="dot"></div><span id="sync-msg">Conectando...</span></div>
 
 <!-- ANALISTA -->
 <div class="view on" id="v-analista"><div class="wrap">
@@ -122,17 +156,15 @@ tr:hover td{background:var(--surface2)}
   <div class="psub">Selecione a operação para carregar o crivo de verificação</div>
   <div class="card pad">
     <div class="grid">
-      <div class="g"><label>Analista responsável <span class="req">*</span></label>
-        <select id="f-analista"></select></div>
-      <div class="g"><label>Regional <span class="req">*</span></label><select id="f-reg"></select></div>
-      <div class="g"><label>Tipo de operação / grupo <span class="req">*</span></label><select id="f-grupo" onchange="fillCl()"></select></div>
-      <div class="g"><label>PGR / Checklist <span class="req">*</span></label><select id="f-cl"></select></div>
-      <div class="g"><label>Nome do motorista <span class="req">*</span></label><input id="f-mot" placeholder="Ex: João C. Silva"></div>
-      <div class="g"><label>Placa / composição <span class="req">*</span></label><input id="f-placa" placeholder="Ex: ABC1D23" style="text-transform:uppercase"></div>
-      <div class="g"><label>Tipo do embarque</label>
-        <select id="f-tipo"><option value="">— Selecione —</option><option>1º embarque</option><option>Atualização</option></select></div>
+      <div class="g"><label>Analista responsável <span class="req">*</span></label><select id="sel-analista"></select></div>
+      <div class="g"><label>Regional <span class="req">*</span></label><select id="sel-reg"></select></div>
+      <div class="g"><label>Tipo de operação / grupo</label><select id="sel-grupo" onchange="filtrarPGRs()"></select></div>
+      <div class="g"><label>PGR / Checklist <span class="req">*</span></label><select id="sel-pgr"></select></div>
+      <div class="g"><label>Nome do motorista <span class="req">*</span></label><input id="inp-motorista" placeholder="Ex: João C. Silva"></div>
+      <div class="g"><label>Placa / composição <span class="req">*</span></label><input id="inp-placa" placeholder="Ex: ABC1D23" style="text-transform:uppercase"></div>
+      <div class="g"><label>Tipo do embarque</label><select id="sel-tipo"><option value="">— Selecione —</option><option>1º embarque</option><option>Atualização</option></select></div>
     </div>
-    <button class="btn" onclick="iniciar()">→ Iniciar análise</button>
+    <button class="btn" onclick="iniciarAnalise()">→ Iniciar análise</button>
   </div>
   <div id="area"></div>
 </div></div>
@@ -143,78 +175,80 @@ tr:hover td{background:var(--surface2)}
   <div class="psub">Placas analisadas por analista</div>
   <div class="filters">
     <div class="g"><label>Analista</label><select id="h-an" onchange="drawHist()"></select></div>
-    <div class="g"><label>Período</label><select id="h-per" onchange="drawHist()">
-      <option value="0">Hoje</option><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="9999">Tudo</option></select></div>
+    <div class="g"><label>Período</label><select id="h-per" onchange="drawHist()"><option value="0">Hoje</option><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="9999">Tudo</option></select></div>
     <div class="g"><label>Regional</label><select id="h-reg" onchange="drawHist()"></select></div>
-    <div class="g"><label>Resultado</label><select id="h-res" onchange="drawHist()"><option value="">Todos</option><option>APTO</option><option>NÃO APTO</option><option>NÃO INDICADO</option></select></div>
+    <div class="g"><label>Resultado</label><select id="h-res" onchange="drawHist()"><option value="">Todos</option><option>APTO</option><option>NÃO APTO</option><option>AGUARDANDO</option><option>NÃO INDICADO</option></select></div>
     <div class="g" style="flex:1;min-width:200px"><label>Buscar placa / motorista</label><input id="h-q" placeholder="Digite para filtrar..." oninput="drawHist()"></div>
   </div>
   <div id="hist-body"></div>
 </div></div>
 
 <!-- ADMIN -->
-<div class="view" id="v-admin"><div class="wrap">
-  <h1>Admin</h1>
-  <div class="psub">Acesso restrito ao administrador</div>
-  <div class="card pad">
-    <b>Motivos de divergência por item</b>
-    <div id="mot-admin" style="margin:12px 0 24px"></div>
-    <b>Opções quando Conforme</b>
-    <div class="meta" style="margin:4px 0 10px">Se o item tiver opções, o analista é obrigado a escolher uma ao marcar Conforme (ex.: ano do CRLV, tempo de CNPJ/ANTT).</div>
-    <div id="ok-admin" style="margin:12px 0 24px"></div>
-    <b>Opções quando Consta (negativa de cadastro)</b>
-    <div class="meta" style="margin:4px 0 10px">Todas as opções cadastradas aqui são consideradas relevantes. Ao marcar Consta, o analista escolhe uma opção e cola a negativa completa ou o B.O. (informação interna, não vai na nota). A nota sai como NÃO INDICADO AO EMBARQUE.</div>
-    <div id="ct-admin" style="margin:12px 0 24px"></div>
-    <b>Classificação dos itens na nota</b>
-    <div class="meta" style="margin:4px 0 10px">Pendência documental = o embarcador corrige. Observação de risco = Possui / Não possui; se Possui, entra na nota com a descrição e o embarcador confirma ciência. Negativa de cadastro = item com Conforme (Nada consta) ou Consta; se marcar Consta, a nota sai como NÃO INDICADO AO EMBARQUE.</div>
-    <div class="g" style="margin-bottom:10px"><label>Checklist</label><select id="cat-cl" onchange="drawCat()"></select></div>
-    <div id="cat-list" style="margin-bottom:24px"></div>
-    <b>Regionais cadastradas</b>
-    <div class="meta" style="margin:4px 0 10px">Aparecem na tela inicial (obrigatória) e no histórico.</div>
-    <div style="margin:12px 0" id="regs"></div>
-    <div style="display:flex;gap:8px;margin-bottom:24px"><input id="novo-reg" placeholder="Nova regional" onkeydown="if(event.key==='Enter')addReg()"><button class="btn3" onclick="addReg()">Adicionar</button></div>
-    <b>Analistas cadastrados</b>
-    <div style="margin:12px 0" id="chips"></div>
-    <div style="display:flex;gap:8px"><input id="novo-an" placeholder="Nome do novo analista" onkeydown="if(event.key==='Enter')addAn()"><button class="btn3" onclick="addAn()">Adicionar</button></div>
+<div class="view" id="v-admin"><div class="admin">
+  <div class="side">
+    <div class="st">Checklists cadastrados</div>
+    <div id="pgr-list"></div>
+    <button class="btn" style="margin-top:10px" onclick="abrirModal()">+ Novo checklist</button>
+    <div class="st">Regionais</div>
+    <div id="regs"></div>
+    <div style="display:flex;gap:6px;margin-top:8px"><input id="novo-reg" placeholder="Nova regional" onkeydown="if(event.key==='Enter')addReg()"><button class="btn3" onclick="addReg()">+</button></div>
+    <div class="st">Analistas</div>
+    <div id="chips"></div>
+    <div style="display:flex;gap:6px;margin-top:8px"><input id="novo-an" placeholder="Novo analista" onkeydown="if(event.key==='Enter')addAn()"><button class="btn3" onclick="addAn()">+</button></div>
+    <div class="st">Backup</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn2" onclick="exportar()">Exportar</button><button class="btn2" onclick="$('imp').click()">Importar</button></div>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
   </div>
+  <div class="main"><div id="editor"><div class="eempty">Selecione um checklist na barra lateral<br>ou clique em <b>Novo checklist</b>.</div></div></div>
 </div></div>
 
-<div class="lg" id="login" style="display:none"><div class="lgbox">
-  <b>Acesso do administrador</b>
+<div class="modal" id="m-nova"><div class="mbox">
+  <h3>Novo checklist</h3>
+  <div class="g"><label>Nome do checklist</label><input id="m-nome" placeholder="Ex: Soja em grão — Padrão"></div>
+  <div class="g"><label>Grupo / tipo de operação</label><input id="m-grupo" placeholder="Ex: Grãos, Fertilizantes..."></div>
+  <div class="g"><label>Observação / alerta (opcional)</label><input id="m-obs" placeholder="Ex: GR externa obrigatória"></div>
+  <div class="mf"><button class="btn2" onclick="fecharModal()">Cancelar</button><button class="btn3" onclick="criarPGR()">Criar checklist</button></div>
+</div></div>
+
+<div class="modal" id="login"><div class="mbox" style="width:320px">
+  <h3>Acesso do administrador</h3>
   <div class="meta">Histórico e Admin são restritos.</div>
   <input type="password" id="lg-pw" placeholder="Senha" onkeydown="if(event.key==='Enter')entrar()">
   <div id="lg-err" style="display:none;color:var(--red);font-size:12px">Senha incorreta</div>
-  <div style="display:flex;gap:8px"><button class="btn3" onclick="entrar()">Entrar</button><button class="btn2" onclick="$('login').style.display='none'">Cancelar</button></div>
+  <div class="mf"><button class="btn2" onclick="$('login').classList.remove('open')">Cancelar</button><button class="btn3" onclick="entrar()">Entrar</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=id=>document.getElementById(id);
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+const SUPA_URL='https://rycdkedwlaclmxstbzlx.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ5Y2RrZWR3bGFjbG14c3Riemx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5OTE1NzQsImV4cCI6MjA5NjU2NzU3NH0.-IFuRI6lAk9dQTPpfWIKI06zmCP44b7vH7zD5VLAHhg';
+const ADMIN_SENHA='Amolap@2026'; /* TROQUE esta senha */
+const H={'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY};
+async function api(path,o={}){
+  const {prefer,...rest}=o;
+  const r=await fetch(`${SUPA_URL}/rest/v1/${path}`,{...rest,headers:{...H,...(prefer?{Prefer:prefer}:{})}});
+  if(!r.ok)throw new Error(await r.text());
+  if(r.status===204)return null;
+  return r.json().catch(()=>null);
+}
+const eq=id=>encodeURIComponent(id);
+const dbGet=()=>api('checklists?select=*&order=grupo.asc,nome.asc');
+const dbInsert=row=>api('checklists',{method:'POST',prefer:'return=representation',body:JSON.stringify(row)});
+const dbUpdate=(id,row)=>api(`checklists?id=eq.${eq(id)}`,{method:'PATCH',prefer:'return=representation',body:JSON.stringify(row)});
+const dbDelete=id=>api(`checklists?id=eq.${eq(id)}`,{method:'DELETE'});
 
-let ANALISTAS=['Ana Paula','Bruno','Carla','Diego'];
-let REGIONAIS=['Sul','Sudeste','Centro-Oeste','Nordeste'];
-const CORE=[
- ['CNH do condutor','(Vigente- Legível)','obrigatorio'],
- ['Foto condutor ao lado da composição','(Legível / Sem acessórios)','obrigatorio'],
- ['Contato com Motorista','(Possui divergência de endereço x DDD x CNH x RG?)','obrigatorio'],
- ['Biometria','Mínimo 85% de compatibilidade','obrigatorio'],
- ['Documentos Veículo/reboques','(Vigente- Legível)','obrigatorio'],
- ['ANTT Veículo/reboques','(Devidamente vinculada)','obrigatorio'],
- ['Restrição por tempo de CNPJ e ANTT','(Tempo de constituição do CNPJ e de registro na ANTT)','obrigatorio'],
- ['Restrição por ano de veículo','(Idade do veículo conforme regra do cliente)','obrigatorio'],
- ['Contrato de arrendamento ou compra/venda','(Quando o proprietário é diferente do transportador)','obrigatorio'],
- ['Discrepância de Informações',"(Possui divergência de DDD do proprietário x Local de Registro dos CRLV's x Local de Registro de ANTT?)",'obrigatorio','risco'],
- ['Pesquisa Avançada','(Consulta de negativas do condutor/transportador)','obrigatorio','neg'],
- ['Pesquisa Avançada Proprietário','(Consulta de negativas do proprietário)','obrigatorio','neg'],
- ['Possui Informação de Risco?','(Alguma informação relevante de risco sobre o cadastro?)','obrigatorio','neg'],
- ['Referência Comercial','(Isento)','isento'],
- ['Referência Comercial Proprietário','(Confirmada com o proprietário)','obrigatorio'],
- ['Tempo de liberação','(De acordo com a validade da GR externa)','obrigatorio'],
-];
-const mkItens=()=>CORE.map((c,i)=>({id:'i'+i,nome:c[0],desc:c[1],tipo:c[2],cat:c[3]||'doc'}));
-const MOTIVOS={
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB=[],ANALISTAS=[],REGIONAIS=[],HIST=[],currentPGRId=null,A=null,ADM=false,PEND=null;
+const uid=()=>'pgr'+Date.now()+Math.random().toString(36).slice(2,5);
+const iuid=()=>'i'+Date.now()+Math.random().toString(36).slice(2,5);
+
+function setSync(s,m){$('sync').className='sync s-'+s;$('dot').className='dot'+(s==='loading'?' pulse':'');$('sync-msg').textContent=m;}
+function toast(m,t='ok'){const e=$('toast');e.textContent=m;e.className='toast show'+(t==='error'?' error':'');setTimeout(()=>e.classList.remove('show'),3200);}
+
+/* ---------- padrões (usados quando o item não tem configuração própria) ---------- */
+const AY=new Date().getFullYear();
+const DEF_MOT={
  'CNH do condutor':['Vencida','Ilegível','Cortada','Sem QR Code','Categoria incompatível'],
  'Foto condutor ao lado da composição':['Ilegível','Com acessórios (boné/óculos)','Condutor não aparece','Placa não visível'],
  'Contato com Motorista':['Divergência de endereço','Divergência de DDD','Divergência CNH x RG','Não atendeu'],
@@ -228,266 +262,227 @@ const MOTIVOS={
  'Referência Comercial Proprietário':['Não confirmada','Sem retorno'],
  'Contrato de arrendamento ou compra/venda':['Ausente','Ilegível','Sem reconhecimento de firma','Vencido']
 };
-const motivosDe=i=>MOTIVOS[i.nome]||[];
-const AY=new Date().getFullYear();
-const OPC_OK={
+const DEF_OK={
  'Documentos Veículo/reboques':['CRLV '+AY+' (ano atual)','CRLV '+(AY-1)+' (ano anterior)'],
  'Restrição por tempo de CNPJ e ANTT':['Menor que 6 meses','6 meses ou mais'],
  'Restrição por ano de veículo':['Até 5 anos','Até 10 anos','Sem restrição'],
  'Referência Comercial Proprietário':['Confirmada por telefone','Confirmada por e-mail'],
  'Contrato de arrendamento ou compra/venda':['Contrato de arrendamento','Contrato de compra e venda']
 };
-const NEG_PADRAO=['Processo judicial','Boletim de ocorrência','Restrição em órgão de proteção ao crédito'];
-const OPC_CONSTA={
- 'Pesquisa Avançada':[...NEG_PADRAO],
- 'Pesquisa Avançada Proprietário':[...NEG_PADRAO],
- 'Possui Informação de Risco?':['Sinistro anterior','Ocorrência com carga','Indicação de fraude']
-};
-const opcConsta=i=>OPC_CONSTA[i.nome]||[];
-const opcOk=i=>i.tipo==='isento'?[]:(OPC_OK[i.nome]||[]);
-const isRel=i=>i.cat==='neg'&&!!A&&A.resp[i.id]==='dv';
-const CHECKLISTS=[
- {id:'c1',nome:'Brado',grupo:'DDR DE CLIENTE',obs:'R$0,00 Até R$ 1.000.000,00'},
- {id:'c2',nome:'BRF',grupo:'DDR DE CLIENTE',obs:'Atento ao LMG do cliente no Quadro sinóptico.'},
- {id:'c3',nome:'Frigol',grupo:'DDR DE CLIENTE',obs:'De R$0,00 Até R$ 2.000.000,00'},
- {id:'c4',nome:'Algodão em Pluma',grupo:'ESPECIFICA GRANEL',obs:'R$0,00 Até R$500.000,00'},
- {id:'c5',nome:'Feijão Granel',grupo:'ESPECIFICA GRANEL',obs:'De R$0,00 Até R$450.000,00'},
-].map(c=>({...c,itens:mkItens()}));
+const NEG=['Processo judicial','Boletim de ocorrência','Restrição em órgão de proteção ao crédito'];
+const DEF_CONSTA={'Pesquisa Avançada':NEG,'Pesquisa Avançada Proprietário':NEG,'Possui Informação de Risco?':['Sinistro anterior','Ocorrência com carga','Indicação de fraude']};
+const DEF_CAT={'Discrepância de Informações':'risco','Pesquisa Avançada':'neg','Pesquisa Avançada Proprietário':'neg','Possui Informação de Risco?':'neg'};
+const SM={'Contato com motorista realizado':'CONTATO: ok','Biometria facial confirmada':'BIOMETRIA: ok','CNH válida e categoria compatível':'CNH: ok','CNH válida':'CNH: ok','CRLV de todos os veículos conferidos':'CRLV: ok','CRLV de todos os veículos':'CRLV: ok','ANTT / RNTRC regular':'ANTT: ok','Referência comercial confirmada':'REF: ok','Consulta criminal realizada':'CRIMINAL: ok','Rastreador ativo confirmado':'RAST: ok','GR externa solicitada (GUEP ou Certify)':'GR EXT: ok'};
+const nm=i=>(i.nome||'').trim();
+const motivosDe=i=>Array.isArray(i.motivos)?i.motivos:(DEF_MOT[nm(i)]||[]);
+const opcOk=i=>i.tipo==='isento'?[]:(Array.isArray(i.opcOk)?i.opcOk:(DEF_OK[nm(i)]||[]));
+const opcConsta=i=>Array.isArray(i.opcConsta)?i.opcConsta:(DEF_CONSTA[nm(i)]||[]);
+const catDe=i=>i.cat||DEF_CAT[nm(i)]||'doc';
+const lst=s=>String(s).split(',').map(x=>x.trim()).filter(Boolean);
 
-/* histórico de exemplo */
-let HIST=[];
-(function seed(){
- const mot=['João Silva','Marcos Lima','Pedro Souza','Rafael Costa','Tiago Alves','Luis Neto','Carlos Dias'];
- const pl=['ABC1D23','QWE4R56','HJK7L89','MNB2C34','RTY5U67','FGH8J90','ZXC1V23','PLM4K56'];
- let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
- for(let i=0;i<34;i++){
-  const d=new Date();d.setDate(d.getDate()-Math.floor(r()*14));d.setHours(8+Math.floor(r()*10),Math.floor(r()*60));
-  const cl=CHECKLISTS[Math.floor(r()*CHECKLISTS.length)];
-  const nd=r()<.28;
-  HIST.push({id:i,data:d.toISOString(),analista:ANALISTAS[Math.floor(r()*ANALISTAS.length)],regional:REGIONAIS[Math.floor(r()*REGIONAIS.length)],motorista:mot[Math.floor(r()*mot.length)],placa:pl[Math.floor(r()*pl.length)],checklist:cl.nome,grupo:cl.grupo,resultado:nd?'NÃO APTO':'APTO',div:nd?1+Math.floor(r()*3):0,tipo:r()<.6?'1º embarque':'Atualização'});
- }
- HIST.sort((a,b)=>b.data.localeCompare(a.data));
-})();
+/* ---------- INIT ---------- */
+async function init(){
+  setSync('loading','Conectando ao banco de dados...');
+  try{
+    DB=await dbGet();
+    let av=[];
+    try{ANALISTAS=(await api('analistas?select=id,nome&order=nome.asc'))||[];}catch(e){ANALISTAS=[];av.push('analistas');}
+    try{REGIONAIS=(await api('regionais?select=id,nome&order=nome.asc'))||[];}catch(e){REGIONAIS=[];av.push('regionais');}
+    setSync(av.length?'error':'ok',`✓ Conectado — ${DB.length} checklist(s)`+(av.length?` — tabela(s) não encontrada(s): ${av.join(', ')} (rode o SQL)`:''));
+    $('loading').classList.add('hide');
+    populateSelects();
+  }catch(e){
+    console.error(e);setSync('error','⚠ Erro de conexão — '+e.message);$('loading').classList.add('hide');
+    $('area').innerHTML=`<div class="errc"><h3 style="color:var(--red);margin-bottom:8px">Erro de conexão</h3><p style="margin-bottom:14px;color:var(--text2)">Não foi possível conectar ao banco de dados. Verifique a internet e tente novamente.</p><button class="btn3" onclick="init()">Tentar novamente</button></div>`;
+  }
+}
+async function loadHist(){
+  const base='analises?select=id,criado_em,analista,motorista,placa,checklist_nome,grupo,resultado,divergencias';
+  try{HIST=(await api(base+',regional,tipo_embarque&order=criado_em.desc&limit=2000'))||[];}
+  catch(e){try{HIST=(await api(base+'&order=criado_em.desc&limit=2000'))||[];}catch(e2){HIST=[];toast('Histórico indisponível — rode o SQL das tabelas','error');}}
+}
 
-/* navegação */
-const ADMIN_SENHA='Amolap@2026';let ADM=false,PEND=null;
+/* ---------- navegação e acesso ---------- */
 function entrar(){
- if($('lg-pw').value!==ADMIN_SENHA){$('lg-err').style.display='block';return;}
- ADM=true;$('login').style.display='none';$('sair').style.display='';
- if(PEND){const p=PEND;PEND=null;go(p[0],p[1]);}
+  if($('lg-pw').value!==ADMIN_SENHA){$('lg-err').style.display='block';return;}
+  ADM=true;$('login').classList.remove('open');$('sair').style.display='';
+  if(PEND){const p=PEND;PEND=null;setMode(p[0],p[1]);}
 }
-function sair(){ADM=false;$('sair').style.display='none';go('analista',document.querySelector('.modes button'));toast('Sessão encerrada');}
-function go(v,btn){
- if(v!=='analista'&&!ADM){PEND=[v,btn];$('lg-pw').value='';$('lg-err').style.display='none';$('login').style.display='flex';setTimeout(()=>$('lg-pw').focus(),50);return;}
- document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
- document.querySelectorAll('.modes button').forEach(e=>e.classList.remove('on'));
- $('v-'+v).classList.add('on');btn.classList.add('on');
- $('sub').textContent={analista:'Modo Analista',hist:'Histórico',admin:'Modo Admin'}[v];
- if(v==='hist'){fillHistSel();drawHist();} if(v==='admin'){drawChips();drawRegs();drawMot();drawOk();drawCt();drawCat();} if(v==='analista'){fillAn();fillReg();}
+function sair(){ADM=false;$('sair').style.display='none';setMode('analista',document.querySelector('.modes button'));toast('Sessão encerrada');}
+async function setMode(m,btn){
+  if(m!=='analista'&&!ADM){PEND=[m,btn];$('lg-pw').value='';$('lg-err').style.display='none';$('login').classList.add('open');setTimeout(()=>$('lg-pw').focus(),50);return;}
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.modes button').forEach(b=>b.classList.remove('on'));
+  $('v-'+m).classList.add('on');btn.classList.add('on');
+  $('sub').textContent={analista:'Modo Analista',hist:'Histórico',admin:'Modo Admin'}[m];
+  if(m==='admin'){renderSidebar();drawChips();drawRegs();}
+  if(m==='analista')populateSelects();
+  if(m==='hist'){await loadHist();fillHistSel();drawHist();}
 }
 
-/* formulário */
-function fillAn(){const cur=$('f-analista').value;$('f-analista').innerHTML='<option value="">— Selecione o analista —</option>'+ANALISTAS.map(a=>`<option ${a===cur?'selected':''}>${esc(a)}</option>`).join('');}
-function fillReg(){const cur=$('f-reg').value;$('f-reg').innerHTML='<option value="">— Selecione a regional —</option>'+REGIONAIS.map(r=>`<option ${r===cur?'selected':''}>${esc(r)}</option>`).join('');}
-function fillGrupo(){const g=[...new Set(CHECKLISTS.map(c=>c.grupo))];$('f-grupo').innerHTML='<option value="">— Selecione o grupo —</option>'+g.map(x=>`<option>${esc(x)}</option>`).join('');fillCl();}
-function fillCl(){const g=$('f-grupo').value;const l=g?CHECKLISTS.filter(c=>c.grupo===g):[];$('f-cl').innerHTML='<option value="">'+(g?'— Selecione o checklist —':'— Selecione o grupo primeiro —')+'</option>'+l.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('');}
-
-let A=null;
-function iniciar(){
- const an=$('f-analista').value,cid=$('f-cl').value,mot=$('f-mot').value.trim(),pl=$('f-placa').value.trim().toUpperCase(),tp=$('f-tipo').value;
- if(!an)return toast('Selecione o analista responsável');
- if(!$('f-grupo').value)return toast('Selecione o tipo de operação / grupo');
- if(!$('f-reg').value)return toast('Selecione a regional');
- if(!cid)return toast('Selecione o checklist');
- if(!mot||!pl)return toast('Informe motorista e placa');
- const cl=CHECKLISTS.find(c=>c.id===cid);
- A={cl,analista:an,tipo:tp,regional:$('f-reg').value,motorista:mot,placa:pl,resp:{},obs:{},mot:{},okOpt:{},negOpt:{},erros:{}};
- cl.itens.forEach(i=>{if(i.tipo==='isento')A.resp[i.id]='ok';});
- draw();$('area').scrollIntoView({behavior:'smooth'});
+/* ---------- ANALISTA ---------- */
+function populateSelects(){
+  const ca=$('sel-analista').value,cr=$('sel-reg').value,cg=$('sel-grupo').value;
+  $('sel-analista').innerHTML='<option value="">— Selecione o analista —</option>'+ANALISTAS.map(a=>`<option${a.nome===ca?' selected':''}>${esc(a.nome)}</option>`).join('');
+  $('sel-reg').innerHTML='<option value="">— Selecione a regional —</option>'+REGIONAIS.map(r=>`<option${r.nome===cr?' selected':''}>${esc(r.nome)}</option>`).join('');
+  const g=[...new Set(DB.map(p=>p.grupo))].sort();
+  $('sel-grupo').innerHTML='<option value="">— Todos os grupos —</option>'+g.map(x=>`<option${x===cg?' selected':''}>${esc(x)}</option>`).join('');
+  filtrarPGRs();
 }
+function filtrarPGRs(){
+  const g=$('sel-grupo').value,l=g?DB.filter(p=>p.grupo===g):DB,c=$('sel-pgr').value;
+  $('sel-pgr').innerHTML='<option value="">— Selecione o checklist —</option>'+l.map(p=>`<option value="${esc(p.id)}"${p.id===c?' selected':''}>${esc(p.nome)}</option>`).join('');
+}
+function iniciarAnalise(){
+  const an=$('sel-analista').value,rg=$('sel-reg').value,id=$('sel-pgr').value,mot=$('inp-motorista').value.trim(),pl=$('inp-placa').value.trim().toUpperCase();
+  if(!an)return toast('Selecione o analista responsável','error');
+  if(!rg)return toast('Selecione a regional','error');
+  if(!id)return toast('Selecione um checklist para continuar','error');
+  if(!mot||!pl)return toast('Informe motorista e placa','error');
+  const pgr=DB.find(p=>p.id===id);if(!pgr)return;
+  A={pgr:JSON.parse(JSON.stringify(pgr)),analista:an,regional:rg,tipo:$('sel-tipo').value,motorista:mot,placa:pl,resp:{},obs:{},mot:{},okOpt:{},negOpt:{},erros:{},hid:null};
+  A.pgr.itens.forEach(i=>{if(i.tipo==='isento')A.resp[i.id]='ok';});
+  draw();setTimeout(()=>$('area').scrollIntoView({behavior:'smooth'}),100);
+}
+const itA=id=>A.pgr.itens.find(x=>x.id===id);
 function ans(id,v){
- A.resp[id]=v;delete A.erros[id];
- if(v==='ok'){delete A.mot[id];delete A.obs[id];delete A.negOpt[id];}else delete A.okOpt[id];
- draw();
-}
-function motBlock(i){
- const L=motivosDe(i),sel=A.mot[i.id]||[],outro=!L.length||sel.includes('__outro__');
- const chips=L.map((m,k)=>`<label class="mot${sel.includes(m)?' sel':''}"><input type="checkbox" ${sel.includes(m)?'checked':''} onchange="togMot('${i.id}',${k},this)">${esc(m)}</label>`).join('')
-  +(L.length?`<label class="mot${outro?' sel':''}"><input type="checkbox" ${outro?'checked':''} onchange="togMot('${i.id}',-1,this)">Outro</label>`:'');
- return `<div class="mots"><div class="lb">${L.length?'Qual a pendência? (marque uma ou mais)':'Descreva a pendência'}</div>${L.length?`<div class="mot-grid">${chips}</div>`:''}<textarea id="ot-${i.id}" rows="2" style="margin-top:8px;${outro?'':'display:none;'}${A.erros[i.id]&&outro?'border-color:var(--red)':''}" placeholder="Descreva o motivo (obrigatório)..." oninput="setObs('${i.id}',this.value)">${esc(A.obs[i.id]||'')}</textarea></div>`;
-}
-function togMot(id,k,el){
- const i=A.cl.itens.find(x=>x.id===id),L=motivosDe(i),v=k<0?'__outro__':L[k];
- const s=A.mot[id]=A.mot[id]||[],p=s.indexOf(v);
- if(el.checked&&p<0)s.push(v);
- if(!el.checked&&p>=0)s.splice(p,1);
- el.parentElement.classList.toggle('sel',el.checked);
- if(k<0){const t=$('ot-'+id);t.style.display=el.checked?'':'none';if(el.checked)t.focus();}
- delete A.erros[id];
- const it=el.closest('.item');if(it)it.classList.remove('err');
-}
-function dvIncompleto(i){
- if(i.cat==='risco')return !(A.obs[i.id]||'').trim();
- if(i.cat==='neg')return (opcConsta(i).length&&!A.negOpt[i.id])||!(A.obs[i.id]||'').trim();
- const L=motivosDe(i),sel=A.mot[i.id]||[],outro=!L.length||sel.includes('__outro__'),o=(A.obs[i.id]||'').trim();
- if(outro&&!o)return true;
- return !outro&&!sel.length;
-}
-function motTxt(i){
- const sel=A.mot[i.id]||[],L=sel.filter(m=>m!=='__outro__'),o=(A.obs[i.id]||'').trim();
- const outro=sel.includes('__outro__')||!motivosDe(i).length;
- return [L.join(', '),outro&&o?'Outro: '+o:''].filter(Boolean).join(' | ');
-}
-function okBlock(i){
- const L=opcOk(i);if(!L.length)return '';
- const s=A.okOpt[i.id];
- return `<div class="oks"><div class="lb">Selecione uma opção${A.erros[i.id]&&!s?' — obrigatório':''}</div><div class="mot-grid">${L.map((m,k)=>`<label class="mot${s===m?' sel':''}"><input type="radio" name="ok-${i.id}" ${s===m?'checked':''} onchange="setOk('${i.id}',${k})">${esc(m)}</label>`).join('')}</div>${isRel(i)?`<textarea rows="2" style="margin-top:8px;${A.erros[i.id]&&!(A.obs[i.id]||'').trim()?'border-color:var(--red)':''}" placeholder="Informe a negativa encontrada (obrigatório)..." oninput="setObs('${i.id}',this.value)">${esc(A.obs[i.id]||'')}</textarea>`:''}</div>`;
-}
-function setOk(id,k){
- const i=A.cl.itens.find(x=>x.id===id);A.okOpt[id]=opcOk(i)[k];delete A.erros[id];if(i.cat==='neg'){if(!isRel(i))delete A.obs[id];draw();return;}
- const it=$('it-'+id);
- if(it){it.classList.remove('err');it.querySelectorAll('.oks .mot').forEach((l,n)=>l.classList.toggle('sel',n===k));}
-}
-function riskBlock(i){
- return `<div class="risk"><div class="lb">Vai na nota para o embarcador — descreva a divergência</div><textarea rows="2" style="${A.erros[i.id]?'border-color:var(--red)':''}" placeholder="Descreva a observação de risco (obrigatório)..." oninput="setObs('${i.id}',this.value)">${esc(A.obs[i.id]||'')}</textarea></div>`;
+  A.resp[id]=v;delete A.erros[id];
+  if(v==='ok'){delete A.mot[id];delete A.obs[id];delete A.negOpt[id];}else delete A.okOpt[id];
+  draw();
 }
 function setObs(id,v){A.obs[id]=v;}
+function motBlock(i){
+  const L=motivosDe(i),sel=A.mot[i.id]||[],outro=!L.length||sel.includes('__outro__');
+  const chips=L.map((m,k)=>`<label class="mot${sel.includes(m)?' sel':''}"><input type="checkbox" ${sel.includes(m)?'checked':''} onchange="togMot('${i.id}',${k},this)">${esc(m)}</label>`).join('')
+   +(L.length?`<label class="mot${outro?' sel':''}"><input type="checkbox" ${outro?'checked':''} onchange="togMot('${i.id}',-1,this)">Outro</label>`:'');
+  return `<div class="mots"><div class="lb">${L.length?'Qual a pendência? (marque uma ou mais)':'Descreva a pendência'}</div>${L.length?`<div class="mot-grid">${chips}</div>`:''}<textarea id="ot-${i.id}" rows="2" style="margin-top:8px;${outro?'':'display:none;'}${A.erros[i.id]&&outro?'border-color:var(--red)':''}" placeholder="Descreva o motivo (obrigatório)..." oninput="setObs('${i.id}',this.value)">${esc(A.obs[i.id]||'')}</textarea></div>`;
+}
+function togMot(id,k,el){
+  const i=itA(id),L=motivosDe(i),v=k<0?'__outro__':L[k];
+  const s=A.mot[id]=A.mot[id]||[],p=s.indexOf(v);
+  if(el.checked&&p<0)s.push(v);
+  if(!el.checked&&p>=0)s.splice(p,1);
+  el.parentElement.classList.toggle('sel',el.checked);
+  if(k<0){const t=$('ot-'+id);t.style.display=el.checked?'':'none';if(el.checked)t.focus();}
+  delete A.erros[id];el.closest('.item')?.classList.remove('err');
+}
+function okBlock(i){
+  const L=opcOk(i);if(!L.length)return '';const s=A.okOpt[i.id];
+  return `<div class="oks"><div class="lb">Selecione uma opção${A.erros[i.id]&&!s?' — obrigatório':''}</div><div class="mot-grid">${L.map((m,k)=>`<label class="mot${s===m?' sel':''}"><input type="radio" name="ok-${i.id}" ${s===m?'checked':''} onchange="setOk('${i.id}',${k})">${esc(m)}</label>`).join('')}</div></div>`;
+}
+function setOk(id,k){
+  A.okOpt[id]=opcOk(itA(id))[k];delete A.erros[id];
+  const it=$('it-'+id);if(it){it.classList.remove('err');it.querySelectorAll('.oks .mot').forEach((l,n)=>l.classList.toggle('sel',n===k));}
+}
+function riskBlock(i){
+  return `<div class="risk"><div class="lb">Vai na nota para o embarcador — descreva a divergência</div><textarea rows="2" style="${A.erros[i.id]?'border-color:var(--red)':''}" placeholder="Descreva a observação de risco (obrigatório)..." oninput="setObs('${i.id}',this.value)">${esc(A.obs[i.id]||'')}</textarea></div>`;
+}
 function negBlock(i){
- const L=opcConsta(i),s=A.negOpt[i.id],e=A.erros[i.id],vazio=!(A.obs[i.id]||'').trim();
- const chips=L.map((m,k)=>`<label class="mot${s===m?' sel':''}"><input type="radio" name="ng-${i.id}" ${s===m?'checked':''} onchange="setNeg('${i.id}',${k})">${esc(m)}</label>`).join('');
- return `<div class="mots">${L.length?`<div class="lb">Tipo da negativa (relevante)${e&&!s?' — obrigatório':''}</div><div class="mot-grid">${chips}</div>`:''}<div class="lb" style="margin-top:10px;color:var(--warn)">Informação interna — não vai na nota</div><textarea rows="4" style="${e&&vazio?'border-color:var(--red)':''}" placeholder="Cole aqui a negativa completa ou o boletim de ocorrência (obrigatório)..." oninput="setObs('${i.id}',this.value)">${esc(A.obs[i.id]||'')}</textarea><div class="meta" style="margin-top:6px">Ao marcar Consta, a nota sai como NÃO INDICADO AO EMBARQUE.</div></div>`;
+  const L=opcConsta(i),s=A.negOpt[i.id],e=A.erros[i.id],vazio=!(A.obs[i.id]||'').trim();
+  const chips=L.map((m,k)=>`<label class="mot${s===m?' sel':''}"><input type="radio" name="ng-${i.id}" ${s===m?'checked':''} onchange="setNeg('${i.id}',${k})">${esc(m)}</label>`).join('');
+  return `<div class="mots">${L.length?`<div class="lb">Tipo da negativa (relevante)${e&&!s?' — obrigatório':''}</div><div class="mot-grid">${chips}</div>`:''}<div class="lb" style="margin-top:10px;color:var(--warn)">Informação interna — não vai na nota</div><textarea rows="4" style="${e&&vazio?'border-color:var(--red)':''}" placeholder="Cole aqui a negativa completa ou o boletim de ocorrência (obrigatório)..." oninput="setObs('${i.id}',this.value)">${esc(A.obs[i.id]||'')}</textarea><div class="meta" style="margin-top:6px">Ao marcar Consta, a nota sai como NÃO INDICADO AO EMBARQUE.</div></div>`;
 }
 function setNeg(id,k){
- const i=A.cl.itens.find(x=>x.id===id);A.negOpt[id]=opcConsta(i)[k];delete A.erros[id];
- const it=$('it-'+id);
- if(it){it.classList.remove('err');it.querySelectorAll('.mots .mot').forEach((l,n)=>l.classList.toggle('sel',n===k));}
+  A.negOpt[id]=opcConsta(itA(id))[k];delete A.erros[id];
+  const it=$('it-'+id);if(it){it.classList.remove('err');it.querySelectorAll('.mots .mot').forEach((l,n)=>l.classList.toggle('sel',n===k));}
+}
+function dvIncompleto(i){
+  const c=catDe(i),o=(A.obs[i.id]||'').trim();
+  if(c==='risco')return !o;
+  if(c==='neg')return (opcConsta(i).length&&!A.negOpt[i.id])||!o;
+  const L=motivosDe(i),sel=A.mot[i.id]||[],outro=!L.length||sel.includes('__outro__');
+  if(outro&&!o)return true;
+  return !outro&&!sel.length;
+}
+function motTxt(i){
+  const sel=A.mot[i.id]||[],L=sel.filter(m=>m!=='__outro__'),o=(A.obs[i.id]||'').trim();
+  const outro=sel.includes('__outro__')||!motivosDe(i).length;
+  return [L.join(', '),outro&&o?'Outro: '+o:''].filter(Boolean).join(' | ');
 }
 function draw(){
- const it=A.cl.itens,ok=it.filter(i=>A.resp[i.id]).length,pct=Math.round(ok/it.length*100);
- let h=`<div class="card"><div class="head"><b>${esc(A.cl.nome)} <span class="badge">${esc(A.cl.grupo)}</span></b><span class="meta">${esc(A.analista)} · ${esc(A.regional)} · ${esc(A.motorista)} · ${esc(A.placa)} · ${esc(A.tipo||'—')}</span></div>
- <div class="prog"><div class="pbg"><div class="pf" style="width:${pct}%;background:${pct===100?'var(--green)':'var(--red)'}"></div></div><span class="meta">${ok}/${it.length}</span></div>
- ${A.cl.obs?`<div class="alert">⚠ ${esc(A.cl.obs)}</div>`:''}`;
- it.forEach(i=>{
-  const r=A.resp[i.id],iso=i.tipo==='isento',tc=iso?'t-isen':'t-obr';
-  h+=`<div id="it-${i.id}" class="item ${A.erros[i.id]?'err':''}"><div class="row"><div class="info"><div class="nm">${esc(i.nome)}</div><div class="ds">${esc(i.desc)}</div><span class="tag ${tc}">${iso?'Isento · pré-marcado':'Obrigatório'}</span>${i.cat==='risco'?' <span class="tag t-int">Observação de risco · vai na nota</span>':''}${i.cat==='neg'?' <span class="tag t-neg">Negativa de cadastro</span>':''}</div>
-  <div class="opts"><button ${iso?'disabled':''} class="${r==='ok'?'ok':''}" onclick="ans('${i.id}','ok')">${i.cat==='risco'?'Não possui':i.cat==='neg'?'Conforme · Nada consta':'Conforme'}</button><button ${iso?'disabled':''} class="${r==='dv'?(i.cat==='risco'?'rk':'dv'):''}" onclick="ans('${i.id}','dv')">${i.cat==='risco'?'Possui':i.cat==='neg'?'Consta':'Divergente'}</button></div></div>
-  ${r==='dv'?(i.cat==='risco'?riskBlock(i):i.cat==='neg'?negBlock(i):motBlock(i)):''}${r==='ok'?okBlock(i):''}</div>`;
- });
- h+=`<div class="foot"><button class="btn" onclick="gerar()">Gerar nota e salvar no histórico</button><button class="btn2" onclick="A=null;$('area').innerHTML=''">Limpar</button></div></div><div id="nota"></div>`;
- $('area').innerHTML=h;
+  const it=A.pgr.itens,ok=it.filter(i=>A.resp[i.id]).length,pct=it.length?Math.round(ok/it.length*100):0;
+  const bc=pct===100?'var(--green)':pct>=60?'var(--gold)':'var(--red)';
+  let h=`<div class="card"><div class="head"><b>${esc(A.pgr.nome)}<span class="badge">${esc(A.pgr.grupo)}</span></b><span class="meta">${esc(A.analista)} · ${esc(A.regional)} · ${esc(A.motorista)} · ${esc(A.placa)} · ${esc(A.tipo||'—')}</span></div>
+  <div class="prog"><div class="pbg"><div class="pf" style="width:${pct}%;background:${bc}"></div></div><span class="meta">${ok}/${it.length}</span></div>
+  ${A.pgr.obs?`<div class="alert">⚠ ${esc(A.pgr.obs)}</div>`:''}`;
+  it.forEach(i=>{
+    const r=A.resp[i.id],iso=i.tipo==='isento',c=catDe(i);
+    const tc=i.tipo==='obrigatorio'?'t-obr':i.tipo==='condicional'?'t-cond':'t-isen';
+    const tl=i.tipo==='obrigatorio'?'Obrigatório':i.tipo==='condicional'?'Condicional':'Isento · pré-marcado';
+    const bOk=c==='risco'?'Não possui':c==='neg'?'Conforme · Nada consta':'Conforme',bDv=c==='risco'?'Possui':c==='neg'?'Consta':'Divergente';
+    h+=`<div id="it-${i.id}" class="item ${A.erros[i.id]?'err':''}"><div class="row"><div class="info"><div class="nm">${esc(i.nome)}</div>${i.desc?`<div class="ds">${esc(i.desc)}</div>`:''}<span class="tag ${tc}">${tl}</span>${c==='risco'?'<span class="tag t-int">Observação de risco · vai na nota</span>':''}${c==='neg'?'<span class="tag t-neg">Negativa de cadastro</span>':''}</div>
+    <div class="opts"><button ${iso?'disabled':''} class="${r==='ok'?'ok':''}" onclick="ans('${i.id}','ok')">${bOk}</button><button ${iso?'disabled':''} class="${r==='dv'?(c==='risco'?'rk':'dv'):''}" onclick="ans('${i.id}','dv')">${bDv}</button></div></div>
+    ${r==='dv'?(c==='risco'?riskBlock(i):c==='neg'?negBlock(i):motBlock(i)):''}${r==='ok'&&!iso?okBlock(i):''}</div>`;
+  });
+  h+=`<div class="foot"><button class="btn" onclick="gerar('completa')">Gerar nota e salvar no histórico</button><button class="btn2" onclick="gerar('pendencias')">Somente pendências</button><button class="btn2" onclick="resetAnalise()">Limpar</button></div></div><div id="nota-area"></div>`;
+  $('area').innerHTML=h;
 }
-function gerar(){
- A.erros={};let falta=0;
- A.cl.itens.forEach(i=>{if(!A.resp[i.id]||(A.resp[i.id]==='dv'&&dvIncompleto(i))||(A.resp[i.id]==='ok'&&opcOk(i).length&&!A.okOpt[i.id])){A.erros[i.id]=1;falta++;}});
- if(falta){draw();toast(falta+' item(ns) pendente(s) de resposta/observação');const e=document.querySelector('.item.err');e&&e.scrollIntoView({behavior:'smooth',block:'center'});return;}
- const dv=A.cl.itens.filter(i=>A.resp[i.id]==='dv'),oks=A.cl.itens.filter(i=>A.resp[i.id]==='ok'&&i.cat!=='risco'&&!isRel(i));
- const dd=dv.filter(i=>i.cat!=='risco'&&i.cat!=='neg'),dr=dv.filter(i=>i.cat==='risco');
- const negs=dv.filter(i=>i.cat==='neg');
- const res=negs.length?'NÃO INDICADO':dd.length?'NÃO APTO':'APTO',now=new Date();
- let t=`📋 NOTA DE ANÁLISE — ${A.cl.nome.toUpperCase()}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nAnalista: ${A.analista}  |  ${now.toLocaleString('pt-BR')}\nTipo do embarque: ${A.tipo||'—'}\nRegional: ${A.regional}\nMotorista: ${A.motorista}  |  Composição: ${A.placa}\n\nDOC: ${oks.map(i=>i.nome.toUpperCase()+': ok'+(A.okOpt[i.id]?' ('+A.okOpt[i.id]+')':'')).join(' | ')}\n`;
- const lin=i=>{const m=motTxt(i);return `- ${i.nome.trim()}${m?' → '+m+';':''}`;};
- if(dd.length)t+=`\nPENDENTE:\n\n${dd.map(lin).join('\n')}\n`;
- if(dr.length)t+=`\nOBSERVAÇÃO DE RISCO:\n\n${dr.map(i=>`- ${i.nome.trim()} → ${(A.obs[i.id]||'').trim()};`).join('\n')}\n`;
- /* negativa de cadastro: só a linha final, o texto colado é interno */
- t+=`\n${negs.length?'❌ NÃO INDICADO AO EMBARQUE — dúvidas consultar o gestor.':dd.length?'⚠️ FAVOR CORRIGIR AS PENDÊNCIAS E RETORNAR O CADASTRO PARA REABERTO.':dr.length?'⚠️ POSSUI OBSERVAÇÃO DE RISCO — EMBARCADOR DEVE CONFIRMAR CIÊNCIA E DE ACORDO PARA SEGUIR COM O EMBARQUE.':'✅ Perfil ADEQUADO AO RISCO — liberação recomendada.'}`;
- HIST.unshift({id:Date.now(),data:now.toISOString(),analista:A.analista,regional:A.regional,motorista:A.motorista,placa:A.placa,checklist:A.cl.nome,grupo:A.cl.grupo,resultado:res,div:dd.length,tipo:A.tipo,obsRisco:negs.map(i=>(A.obs[i.id]||'').trim()).join(' | ')});
- $('nota').innerHTML=`<div class="card"><div class="nh">Nota gerada — salva no histórico de ${esc(A.analista)}</div><pre id="nt">${esc(t)}</pre>${negs.length?`<div class="risk" style="margin:0 20px 14px"><div class="lb">Informação interna (não copiada na nota)</div>${negs.map(i=>`<div style="white-space:pre-wrap;margin-bottom:6px"><b>${esc(i.nome)}:</b> ${esc((A.obs[i.id]||'').trim())}</div>`).join('')}</div>`:''}<div class="foot"><button class="btn3" onclick="copiar()">Copiar nota</button></div></div>`;
- $('nota').scrollIntoView({behavior:'smooth'});toast('Análise salva no histórico');
+async function gerar(tipo){
+  A.erros={};let falta=0;
+  A.pgr.itens.forEach(i=>{
+    const r=A.resp[i.id];
+    if(!r||(r==='dv'&&dvIncompleto(i))||(r==='ok'&&opcOk(i).length&&!A.okOpt[i.id])){A.erros[i.id]=1;falta++;}
+  });
+  if(falta){draw();toast(falta+' item(ns) pendente(s) de resposta/observação','error');document.querySelector('.item.err')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const its=A.pgr.itens,dv=its.filter(i=>A.resp[i.id]==='dv');
+  const oks=its.filter(i=>A.resp[i.id]==='ok'&&catDe(i)!=='risco');
+  const dd=dv.filter(i=>catDe(i)==='doc'),dr=dv.filter(i=>catDe(i)==='risco'),negs=dv.filter(i=>catDe(i)==='neg');
+  const temO=dd.some(i=>i.tipo!=='condicional');
+  const res=negs.length?'NÃO INDICADO':temO?'NÃO APTO':dd.length?'AGUARDANDO':'APTO';
+  const now=new Date(),lin=i=>{const m=motTxt(i);return `- ${nm(i)}${m?' → '+m+';':''}`;};
+  const docs=oks.map(i=>(SM[nm(i)]||(nm(i).slice(0,22).toUpperCase()+': ok'))+(A.okOpt[i.id]?' ('+A.okOpt[i.id]+')':'')).join(' | ');
+  const pend=tipo==='pendencias'&&(dv.length>0);
+  let t=(pend?'⚠️ PENDÊNCIAS — ':'📋 NOTA DE ANÁLISE — ')+A.pgr.nome.trim().toUpperCase()+'\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  t+=`Analista: ${A.analista}  |  ${now.toLocaleString('pt-BR')}\nTipo do embarque: ${A.tipo||'—'}\nRegional: ${A.regional}\nMotorista: ${A.motorista}  |  Composição: ${A.placa}\n`;
+  if(!pend)t+=`\nDOC: ${docs}\n`;
+  if(dd.length)t+=`\nPENDENTE:\n\n${dd.map(lin).join('\n')}\n`;
+  if(dr.length)t+=`\nOBSERVAÇÃO DE RISCO:\n\n${dr.map(i=>`- ${nm(i)} → ${(A.obs[i.id]||'').trim()};`).join('\n')}\n`;
+  t+='\n'+(negs.length?'❌ NÃO INDICADO AO EMBARQUE — dúvidas consultar o gestor.':temO?'⚠️ FAVOR CORRIGIR AS PENDÊNCIAS E RETORNAR O CADASTRO PARA REABERTO.':dd.length?'⚠️ AGUARDANDO — verificar itens condicionais com gestor.':dr.length?'⚠️ POSSUI OBSERVAÇÃO DE RISCO — EMBARCADOR DEVE CONFIRMAR CIÊNCIA E DE ACORDO PARA SEGUIR COM O EMBARQUE.':'✅ Perfil ADEQUADO AO RISCO — liberação recomendada.');
+  const row={checklist_id:A.pgr.id,checklist_nome:A.pgr.nome,grupo:A.pgr.grupo,analista:A.analista,motorista:A.motorista,placa:A.placa,resultado:res,divergencias:dv.length,respostas:{resp:A.resp,mot:A.mot,obs:A.obs,okOpt:A.okOpt,negOpt:A.negOpt},nota:t,regional:A.regional,tipo_embarque:A.tipo||null};
+  let salvo=true;
+  const grava=async r=>{
+    if(A.hid)await api(`analises?id=eq.${eq(A.hid)}`,{method:'PATCH',body:JSON.stringify(r)});
+    else{const x=await api('analises',{method:'POST',prefer:'return=representation',body:JSON.stringify(r)});A.hid=x&&x[0]&&x[0].id;}
+  };
+  try{await grava(row);}
+  catch(e){try{const {regional,tipo_embarque,...r2}=row;await grava(r2);}catch(e2){salvo=false;console.error(e2);}}
+  mostrarNota(t,salvo,negs);
 }
-function copiar(){const ta=document.createElement('textarea');ta.value=$('nt').textContent;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Nota copiada!');}catch(e){toast('Selecione e copie manualmente');}ta.remove();}
+function mostrarNota(texto,salvo,negs){
+  $('nota-area').innerHTML=`<div class="card" id="nota-gerada"><div class="nh"><span>${salvo?'Nota gerada — salva no histórico de '+esc(A.analista):'Nota gerada (não foi possível salvar no histórico)'}</span><span style="font-size:11px;opacity:.6">${new Date().toLocaleString('pt-BR')}</span></div>
+  <pre id="nota-texto">${esc(texto)}</pre>
+  ${negs.length?`<div class="risk" style="margin:0 20px 14px"><div class="lb">Informação interna (não copiada na nota)</div>${negs.map(i=>`<div style="white-space:pre-wrap;margin-bottom:6px"><b>${esc(nm(i))}${A.negOpt[i.id]?' ('+esc(A.negOpt[i.id])+')':''}:</b> ${esc((A.obs[i.id]||'').trim())}</div>`).join('')}</div>`:''}
+  <div style="padding:8px 20px"><textarea id="obs-geral" placeholder="Observação final (opcional)..." rows="2"></textarea></div>
+  <div class="foot"><button class="btn3" onclick="copiarNota()">Copiar nota</button><button class="btn2" onclick="$('nota-area').innerHTML=''">Fechar</button></div></div>`;
+  $('nota-gerada').scrollIntoView({behavior:'smooth',block:'start'});
+  toast(salvo?'Análise salva no histórico':'Histórico não salvo — verifique o SQL',salvo?'ok':'error');
+}
+function copiarNota(){
+  const txt=$('nota-texto').textContent,o=$('obs-geral').value.trim(),full=o?txt+'\n\nOBS: '+o:txt;
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=full;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Nota copiada!');}catch(e){toast('Copie manualmente','error');}ta.remove();};
+  navigator.clipboard?navigator.clipboard.writeText(full).then(()=>toast('Nota copiada!')).catch(fb):fb();
+}
+function resetAnalise(){A=null;$('area').innerHTML='';$('sel-pgr').value='';$('inp-motorista').value='';$('inp-placa').value='';$('sel-tipo').value='';}
 
-/* histórico */
-function fillHistSel(){const cr=$('h-reg').value;$('h-reg').innerHTML='<option value="">Todas as regionais</option>'+REGIONAIS.map(r=>`<option ${r===cr?'selected':''}>${esc(r)}</option>`).join('');const c=$('h-an').value;$('h-an').innerHTML='<option value="">Todos os analistas</option>'+ANALISTAS.map(a=>`<option ${a===c?'selected':''}>${esc(a)}</option>`).join('');}
+/* ---------- HISTÓRICO ---------- */
+function fillHistSel(){
+  const cr=$('h-reg').value,ca=$('h-an').value;
+  $('h-reg').innerHTML='<option value="">Todas as regionais</option>'+REGIONAIS.map(r=>`<option${r.nome===cr?' selected':''}>${esc(r.nome)}</option>`).join('');
+  $('h-an').innerHTML='<option value="">Todos os analistas</option>'+ANALISTAS.map(a=>`<option${a.nome===ca?' selected':''}>${esc(a.nome)}</option>`).join('');
+}
+const rcls=r=>r==='APTO'?'r-ok':r==='NÃO APTO'?'r-no':r==='NÃO INDICADO'?'r-ni':'r-wa';
 function drawHist(){
- const rg=$('h-reg').value,an=$('h-an').value,per=+$('h-per').value,rs=$('h-res').value,q=$('h-q').value.trim().toLowerCase();
- const lim=new Date();lim.setHours(0,0,0,0);if(per<9999)lim.setDate(lim.getDate()-(per===0?0:per-1));else lim.setFullYear(2000);
- const L=HIST.filter(h=>(!an||h.analista===an)&&(!rg||h.regional===rg)&&new Date(h.data)>=lim&&(!rs||h.resultado===rs)&&(!q||h.placa.toLowerCase().includes(q)||h.motorista.toLowerCase().includes(q)));
- const tot=L.length,apt=L.filter(h=>h.resultado==='APTO').length,nao=tot-apt,pls=new Set(L.map(h=>h.placa)).size;
- const cnt={};HIST.forEach(h=>cnt[h.placa]=(cnt[h.placa]||0)+1);
- const por={};ANALISTAS.forEach(a=>por[a]={a:0,n:0});L.forEach(h=>{por[h.analista]=por[h.analista]||{a:0,n:0};h.resultado==='APTO'?por[h.analista].a++:por[h.analista].n++;});
- const mx=Math.max(1,...Object.values(por).map(p=>p.a+p.n));
- const bars=Object.entries(por).sort((x,y)=>(y[1].a+y[1].n)-(x[1].a+x[1].n)).map(([n,p])=>`<div class="bar-row" onclick="$('h-an').value='${esc(n)}';drawHist()"><span class="n">${esc(n)}</span><div class="tr"><div class="a" style="width:${p.a/mx*100}%"></div><div class="b" style="width:${p.n/mx*100}%"></div></div><span class="c">${p.a+p.n} placas</span></div>`).join('');
- const dias=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const n=L.filter(h=>new Date(h.data).toDateString()===d.toDateString()).length;dias.push({l:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),n});}
- const md=Math.max(1,...dias.map(d=>d.n));
- const chart=dias.map(d=>`<div class="day"><b>${d.n}</b><div class="bx" style="height:${d.n/md*85}%"></div><span>${d.l}</span></div>`).join('');
- const rows=L.map(h=>`<tr><td>${new Date(h.data).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(h.analista)}</td><td><span class="plate">${esc(h.placa)}</span>${cnt[h.placa]>1?`<span class="rep">${cnt[h.placa]}x</span>`:''}</td><td>${esc(h.motorista)}</td><td>${esc(h.regional||'—')}</td><td>${esc(h.checklist)}</td><td>${esc(h.tipo||'—')}</td><td><span class="res ${h.resultado==='APTO'?'r-ok':'r-no'}">${h.resultado}${h.div?' · '+h.div+' div.':''}</span></td></tr>`).join('');
- $('hist-body').innerHTML=`<div class="kpis"><div class="kpi"><div class="v">${tot}</div><div class="l">Análises</div></div><div class="kpi"><div class="v" style="color:var(--green)">${apt}</div><div class="l">Aptas</div></div><div class="kpi"><div class="v" style="color:var(--red)">${nao}</div><div class="l">Não aptas</div></div><div class="kpi"><div class="v">${pls}</div><div class="l">Placas distintas</div></div></div>
- <div class="two"><div class="card"><div class="ct">Placas por analista <span class="meta" style="font-weight:400">(verde apto · vermelho não apto)</span></div><div class="pad">${bars}</div></div>
- <div class="card"><div class="ct">Análises por dia (7 dias)</div><div class="pad"><div class="days">${chart}</div></div></div></div>
- <div class="card"><div class="ct" style="padding-bottom:10px">Placas analisadas <span class="meta" style="font-weight:400">· "2x" = placa analisada mais de uma vez</span></div>
- ${tot?`<div class="scroll"><table><thead><tr><th>Data</th><th>Analista</th><th>Placa</th><th>Motorista</th><th>Regional</th><th>Checklist</th><th>Tipo</th><th>Resultado</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">Nenhuma análise no filtro selecionado.</div>'}</div>`;
-}
-
-/* admin */
-function drawChips(){$('chips').innerHTML=ANALISTAS.map((a,i)=>`<span class="chip">${esc(a)}<button onclick="delAn(${i})">✕</button></span>`).join('')||'<span class="meta">Nenhum analista</span>';}
-function addAn(){const v=$('novo-an').value.trim();if(!v)return;if(ANALISTAS.includes(v))return toast('Analista já cadastrado');ANALISTAS.push(v);$('novo-an').value='';drawChips();toast('Analista adicionado');}
-function delAn(i){ANALISTAS.splice(i,1);drawChips();}
-function drawRegs(){$('regs').innerHTML=REGIONAIS.map((r,i)=>`<span class="chip">${esc(r)}<button onclick="delReg(${i})">✕</button></span>`).join('')||'<span class="meta">Nenhuma regional</span>';}
-function addReg(){const v=$('novo-reg').value.trim();if(!v)return;if(REGIONAIS.includes(v))return toast('Regional já cadastrada');REGIONAIS.push(v);$('novo-reg').value='';drawRegs();toast('Regional adicionada');}
-function delReg(i){REGIONAIS.splice(i,1);drawRegs();}
-
-let MOT_SEL=CORE[0][0];
-function drawMot(){
- const L=MOTIVOS[MOT_SEL]||[];
- $('mot-admin').innerHTML=`<div class="g" style="margin-bottom:10px"><label>Item do checklist</label><select onchange="MOT_SEL=this.value;drawMot()">${CORE.map(c=>`<option ${c[0]===MOT_SEL?'selected':''}>${esc(c[0])}</option>`).join('')}</select></div>
- <div>${L.map((m,k)=>`<span class="chip">${esc(m)}<button onclick="delMot(${k})">✕</button></span>`).join('')||'<span class="meta">Nenhum motivo — o analista verá só o campo de descrição</span>'}</div>
- <div style="display:flex;gap:8px;margin-top:8px"><input id="novo-mot" placeholder="Novo motivo (ex: Sem QR Code)" onkeydown="if(event.key==='Enter')addMot()"><button class="btn3" onclick="addMot()">Adicionar</button></div>`;
-}
-function addMot(){
- const v=$('novo-mot').value.trim();if(!v)return;
- const L=MOTIVOS[MOT_SEL]=MOTIVOS[MOT_SEL]||[];
- if(L.includes(v))return toast('Motivo já cadastrado');
- L.push(v);drawMot();toast('Motivo adicionado');
-}
-function delMot(k){MOTIVOS[MOT_SEL].splice(k,1);drawMot();}
-
-let OK_SEL=CORE[0][0];
-function drawOk(){
- const L=OPC_OK[OK_SEL]||[];
- const itens=CORE.filter(c=>c[2]!=='isento'&&c[3]!=='risco');
- $('ok-admin').innerHTML=`<div class="g" style="margin-bottom:10px"><label>Item do checklist</label><select onchange="OK_SEL=this.value;drawOk()">${itens.map(c=>`<option ${c[0]===OK_SEL?'selected':''}>${esc(c[0])}</option>`).join('')}</select></div>
- <div>${L.map((m,k)=>`<span class="chip">${esc(m)}<button onclick="delOk(${k})">✕</button></span>`).join('')||'<span class="meta">Sem opções — o analista só marca Conforme</span>'}</div>
- <div style="display:flex;gap:8px;margin-top:8px"><input id="novo-ok" placeholder="Nova opção (ex: Menor que 6 meses)" onkeydown="if(event.key==='Enter')addOk()"><button class="btn3" onclick="addOk()">Adicionar</button></div>`;
-}
-function addOk(){
- const v=$('novo-ok').value.trim();if(!v)return;
- const L=OPC_OK[OK_SEL]=OPC_OK[OK_SEL]||[];
- if(L.includes(v))return toast('Opção já cadastrada');
- L.push(v);drawOk();toast('Opção adicionada');
-}
-function delOk(k){OPC_OK[OK_SEL].splice(k,1);drawOk();}
-
-let CT_SEL=(CORE.find(c=>c[3]==='neg')||CORE[0])[0];
-function drawCt(){
- const L=OPC_CONSTA[CT_SEL]||[];
- const itens=CORE.filter(c=>c[2]!=='isento'&&c[3]!=='risco');
- $('ct-admin').innerHTML=`<div class="g" style="margin-bottom:10px"><label>Item do checklist</label><select onchange="CT_SEL=this.value;drawCt()">${itens.map(c=>`<option ${c[0]===CT_SEL?'selected':''}>${esc(c[0])}</option>`).join('')}</select></div>
- <div>${L.map((m,k)=>`<span class="chip">${esc(m)}<button onclick="delCt(${k})">✕</button></span>`).join('')||'<span class="meta">Sem opções — o analista só cola a informação da negativa</span>'}</div>
- <div style="display:flex;gap:8px;margin-top:8px"><input id="novo-ct" placeholder="Nova opção (ex: Processo trabalhista)" onkeydown="if(event.key==='Enter')addCt()"><button class="btn3" onclick="addCt()">Adicionar</button></div>`;
-}
-function addCt(){
- const v=$('novo-ct').value.trim();if(!v)return;
- const L=OPC_CONSTA[CT_SEL]=OPC_CONSTA[CT_SEL]||[];
- if(L.includes(v))return toast('Opção já cadastrada');
- L.push(v);drawCt();toast('Opção adicionada');
-}
-function delCt(k){OPC_CONSTA[CT_SEL].splice(k,1);drawCt();}
-
-function drawCat(){
- const s=$('cat-cl'),cur=s.value||CHECKLISTS[0].id;
- s.innerHTML=CHECKLISTS.map(c=>`<option value="${c.id}" ${c.id===cur?'selected':''}>${esc(c.nome)}</option>`).join('');
- const cl=CHECKLISTS.find(c=>c.id===s.value);
- $('cat-list').innerHTML=cl.itens.map((i,k)=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><span style="flex:1">${esc(i.nome)}</span><select style="width:230px" onchange="setCat(${k},this.value)"><option value="doc" ${i.cat!=='risco'&&i.cat!=='neg'?'selected':''}>Pendência documental</option><option value="risco" ${i.cat==='risco'?'selected':''}>Observação de risco</option><option value="neg" ${i.cat==='neg'?'selected':''}>Negativa de cadastro</option></select></div>`).join('')
-  +`<button class="btn2" style="margin-top:12px" onclick="catTodos()">Copiar para todos os checklists</button>`;
-}
-function setCat(k,v){CHECKLISTS.find(c=>c.id===$('cat-cl').value).itens[k].cat=v;}
-function catTodos(){
- const cl=CHECKLISTS.find(c=>c.id===$('cat-cl').value);
- CHECKLISTS.forEach(c=>c.itens.forEach(i=>{const o=cl.itens.find(x=>x.nome===i.nome);if(o)i.cat=o.cat;}));
- toast('Classificação copiada para todos os checklists');
-}
-
-fillAn();fillReg();fillGrupo();
-</script>
-</body>
-</html>
+  const an=$('h-an').value,rg=$('h-reg').value,per=+$('h-per').value,rs=$('h-res').value,q=$('h-q').value.trim().toLowerCase();
+  const lim=new Date();lim.setHours(0,0,0,0);if(per<9999)lim.setDate(lim.getDate()-(per===0?0:per-1));else lim.setFullYear(2000);
+  const L=HIST.filter(h=>(!an||h.analista===an)&&(!rg||h.regional===rg)&&new Date(h.criado_em)>=lim&&(!rs||h.resultado===rs)&&(!q||(h.placa||'').toLowerCase().includes(q)||(h.motorista||'').toLowerCase().includes(q)));
+  const tot=L.length,apt=L.filter(h=>h.resultado==='APTO').length,nao=L.filter(h=>h.resultado==='NÃO APTO'||h.resultado==='NÃO INDICADO').length,pls=new Set(L.map(h=>h.placa)).size;
+  const cnt={};HIST.forEach(h=>cnt[h.placa]=(cnt[h.placa]||0)+1);
+  const por={};ANALISTAS.forEach(a=>por[a.nome]={a:0,n:0});
+  L.forEach(h=>{const p=por[h.analista]=por[h.analista]||{a:0,n:0};h.resultado==='APTO'?p.a++:p.n++;});
+  const mx=Math.max(1,...Object.values(por).map(p=>p.a+p.n));
+  const bars=Object.entries(por).sort((x,y)=>(y[1].a+y[1].n)-(x[1].a+x[1].n)).map(([n,p])=>`<div class="bar-row" data-n="${esc(n)}" onclick="$('h-an').value=this.dataset.n;drawHist()"><span class="n">${esc(n)}</span><div class="tr"><div class="a" style="width:${p.a/mx*100}%"></div><div class="b" style="width:${p.n/mx*100}%"></div></div><span class="c">${p.a+p.n} placas</span></div>`).join('')||'<div class="empty">Sem analistas</div>';
+  const dias=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);dias.push({l:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),n:L.filter(h=>new Date(h.criado_em).toDateString()===d.toDateString()).length});}
+  const md=Math.max(1,...dias.map(d=>d.n));
+  const chart=dias.map(d=>`<div class="day"><b>${d.n}</b><div class="bx" style="height:${d.n/md*85}%"></div><span>${d.l}</span></div>`).join('');
+  const rows=L.map(h=>`<tr><td>${new Date(h.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(h.analista)}</td><td><span class="plate">${esc(h.placa)}</span>${cnt[h.placa]>1?`<span class="rep">${cnt[h.placa]}x</span>`:''}</td><td>${esc(h.motorista)}</td><td>${esc(h.regional||'—')}</td><td>${esc(h.checklist_nome)}</td><td>${esc(h.tipo_embarque||'—')}</td><td><span class="res ${rcls(h.resultado)}">${esc(h.resultado)}${h.divergencias?' · '+h.divergencias+' div.':''}</span></td></tr>`).join('');
+  $('hist-body').innerHTML=`<div class="kpis"><div class="kpi"><div class="v">${tot}</div><div class="l">Análises</div></div><d
