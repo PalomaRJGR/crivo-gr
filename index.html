@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crivo GR — Transpanorama</title>
@@ -39,6 +39,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--red)}
 .btn3{padding:9px 16px;background:var(--text);color:#fff;border:none;border-radius:var(--rs);font-weight:600;cursor:pointer;font-family:inherit;font-size:13px}
 .head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 .badge{background:var(--red-light);color:var(--red);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;margin-left:6px}
+.badge.re{background:var(--blue-light);color:var(--blue)}
 .meta{font-size:12px;color:var(--text3)}
 .prog{padding:10px 20px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
 .pbg{flex:1;height:6px;background:var(--border);border-radius:999px;overflow:hidden}
@@ -46,12 +47,14 @@ select:focus,input:focus,textarea:focus{border-color:var(--red)}
 .alert{padding:10px 20px;background:var(--warn-light);color:var(--warn);font-size:12px;border-bottom:1px solid var(--warn-border)}
 .item{padding:12px 20px;border-bottom:1px solid var(--border)}
 .item.err{background:#FFF4F4;border-left:3px solid var(--red)}
+.item.locked{background:#F4FAF4;border-left:3px solid var(--green)}
+.item.pendre{border-left:3px solid var(--warn);background:#FFFCF6}
 .row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .info{flex:1;min-width:220px}
 .nm{font-weight:600}
 .ds{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.5}
 .tag{display:inline-block;margin-top:5px;margin-right:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase}
-.t-obr{background:var(--red-light);color:var(--red)}.t-isen{background:var(--blue-light);color:var(--blue)}.t-cond{background:var(--warn-light);color:var(--warn)}.t-int{background:#EEE;color:#555}.t-neg{background:#2B0F0F;color:#fff}
+.t-obr{background:var(--red-light);color:var(--red)}.t-isen{background:var(--blue-light);color:var(--blue)}.t-cond{background:var(--warn-light);color:var(--warn)}.t-int{background:#EEE;color:#555}.t-neg{background:#2B0F0F;color:#fff}.t-re{background:var(--warn-light);color:var(--warn)}.t-lock{background:var(--green-light);color:var(--green)}
 .opts{display:inline-flex;border:1px solid var(--border2);border-radius:6px;overflow:hidden}
 .opts button{padding:7px 14px;border:none;background:#fff;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:var(--text2)}
 .opts button+button{border-left:1px solid var(--border2)}
@@ -68,13 +71,21 @@ select:focus,input:focus,textarea:focus{border-color:var(--red)}
 .oks .mot.sel{background:var(--green);border-color:var(--green);color:#fff}
 .risk{margin-top:10px;padding:10px 12px;background:var(--warn-light);border:1px solid var(--warn-border);border-radius:8px}
 .risk .lb{font-size:11px;font-weight:700;color:var(--warn);text-transform:uppercase;margin-bottom:8px}
+.prevbox{margin-top:8px;padding:8px 12px;background:var(--blue-light);border:1px solid #BCD3EE;border-radius:8px;font-size:12px;color:var(--blue);line-height:1.5;white-space:pre-wrap}
+.lockbtn{border:none;background:transparent;color:var(--blue);font-size:11px;font-weight:600;cursor:pointer;text-decoration:underline;font-family:inherit;padding:0 4px}
+.recard{background:var(--blue-light);border:1px solid #BCD3EE;border-radius:12px;padding:14px 16px;margin-top:14px;color:var(--text);line-height:1.6}
+.recard b{color:var(--blue)}
+.recard .warnline{margin-top:8px;padding:8px 10px;background:var(--warn-light);border:1px solid var(--warn-border);border-radius:8px;color:var(--warn);font-size:12px}
+.orig{margin:0;border-bottom:1px solid var(--border)}
+.orig summary{cursor:pointer;padding:10px 20px;font-weight:600;color:var(--blue);background:var(--blue-light);font-size:12px}
+.orig pre{background:#fff;border-top:1px solid var(--border)}
 .foot{padding:14px 20px;background:var(--surface2);border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap}
 .foot .btn{margin:0;flex:1;min-width:160px}
 pre{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.8;white-space:pre-wrap;word-break:break-word;padding:16px 20px}
 .nh{background:var(--text);color:#fff;padding:12px 20px;font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 /* histórico */
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.filters .g{min-width:160px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
 .kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi .v{font-size:26px;font-weight:700}.kpi .l{font-size:12px;color:var(--text2)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -96,6 +107,7 @@ tr:hover td{background:var(--surface2)}
 .res{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .r-ok{background:var(--green-light);color:var(--green)}.r-no{background:var(--red-light);color:var(--red)}.r-wa{background:var(--warn-light);color:var(--warn)}.r-ni{background:#2B0F0F;color:#fff}
 .rep{font-size:10px;background:var(--warn-light);color:var(--warn);padding:2px 6px;border-radius:999px;margin-left:6px;font-weight:700}
+.etp{font-size:10px;background:var(--blue-light);color:var(--blue);padding:2px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
 .scroll{max-height:380px;overflow:auto}
 .empty{padding:30px;text-align:center;color:var(--text3)}
 /* admin */
@@ -152,19 +164,22 @@ tr:hover td{background:var(--surface2)}
 
 <!-- ANALISTA -->
 <div class="view on" id="v-analista"><div class="wrap">
-  <h1>Nova análise</h1>
-  <div class="psub">Selecione a operação para carregar o crivo de verificação</div>
+  <h1 id="tit-ana">Nova análise</h1>
+  <div class="psub" id="sub-ana">Selecione a operação para carregar o crivo de verificação</div>
   <div class="card pad">
     <div class="grid">
+      <div class="g"><label>Modalidade <span class="req">*</span></label><select id="sel-mod" onchange="setModalidade()"><option value="nova">Nova análise</option><option value="reanalise">Reanálise (cadastro devolvido pelo embarcador)</option></select></div>
       <div class="g"><label>Analista responsável <span class="req">*</span></label><select id="sel-analista"></select></div>
-      <div class="g"><label>Regional <span class="req">*</span></label><select id="sel-reg"></select></div>
-      <div class="g"><label>Tipo de operação / grupo</label><select id="sel-grupo" onchange="filtrarPGRs()"></select></div>
-      <div class="g"><label>PGR / Checklist <span class="req">*</span></label><select id="sel-pgr"></select></div>
+      <div class="g f-nova"><label>Regional <span class="req">*</span></label><select id="sel-reg"></select></div>
+      <div class="g f-nova"><label>Tipo de operação / grupo</label><select id="sel-grupo" onchange="filtrarPGRs()"></select></div>
+      <div class="g f-nova"><label>PGR / Checklist <span class="req">*</span></label><select id="sel-pgr"></select></div>
       <div class="g"><label>Nome do motorista <span class="req">*</span></label><input id="inp-motorista" placeholder="Ex: João C. Silva"></div>
       <div class="g"><label>Placa / composição <span class="req">*</span></label><input id="inp-placa" placeholder="Ex: ABC1D23" style="text-transform:uppercase"></div>
-      <div class="g"><label>Tipo do embarque</label><select id="sel-tipo"><option value="">— Selecione —</option><option>1º embarque</option><option>Atualização</option></select></div>
+      <div class="g f-nova"><label>Tipo do embarque</label><select id="sel-tipo"><option value="">— Selecione —</option><option>1º embarque</option><option>Atualização</option></select></div>
     </div>
-    <button class="btn" onclick="iniciarAnalise()">→ Iniciar análise</button>
+    <button class="btn" id="btn-iniciar" onclick="iniciarAnalise()">→ Iniciar análise</button>
+    <button class="btn" id="btn-buscar" style="display:none" onclick="buscarReanalise()">🔎 Buscar análise anterior</button>
+    <div id="re-res"></div>
   </div>
   <div id="area"></div>
 </div></div>
@@ -178,6 +193,7 @@ tr:hover td{background:var(--surface2)}
     <div class="g"><label>Período</label><select id="h-per" onchange="drawHist()"><option value="0">Hoje</option><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="9999">Tudo</option></select></div>
     <div class="g"><label>Regional</label><select id="h-reg" onchange="drawHist()"></select></div>
     <div class="g"><label>Resultado</label><select id="h-res" onchange="drawHist()"><option value="">Todos</option><option>APTO</option><option>NÃO APTO</option><option>AGUARDANDO</option><option>NÃO INDICADO</option></select></div>
+    <div class="g"><label>Modalidade</label><select id="h-mod" onchange="drawHist()"><option value="">Todas</option><option value="ini">Só análises iniciais</option><option value="re">Só reanálises</option></select></div>
     <div class="g" style="flex:1;min-width:200px"><label>Buscar placa / motorista</label><input id="h-q" placeholder="Digite para filtrar..." oninput="drawHist()"></div>
   </div>
   <div id="hist-body"></div>
@@ -239,14 +255,14 @@ const dbDelete=id=>api(`checklists?id=eq.${eq(id)}`,{method:'DELETE'});
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let DB=[],ANALISTAS=[],REGIONAIS=[],HIST=[],currentPGRId=null,A=null,ADM=false,PEND=null;
+const clone=o=>JSON.parse(JSON.stringify(o));
+let DB=[],ANALISTAS=[],REGIONAIS=[],HIST=[],currentPGRId=null,A=null,ADM=false,PEND=null,REAN_O=null;
 const uid=()=>'pgr'+Date.now()+Math.random().toString(36).slice(2,5);
 const iuid=()=>'i'+Date.now()+Math.random().toString(36).slice(2,5);
-
 function setSync(s,m){$('sync').className='sync s-'+s;$('dot').className='dot'+(s==='loading'?' pulse':'');$('sync-msg').textContent=m;}
 function toast(m,t='ok'){const e=$('toast');e.textContent=m;e.className='toast show'+(t==='error'?' error':'');setTimeout(()=>e.classList.remove('show'),3200);}
 
-/* ---------- padrões (usados quando o item não tem configuração própria) ---------- */
+/* ---------- padrões ---------- */
 const AY=new Date().getFullYear();
 const DEF_MOT={
  'CNH do condutor':['Vencida','Ilegível','Cortada','Sem QR Code','Categoria incompatível'],
@@ -279,6 +295,8 @@ const opcOk=i=>i.tipo==='isento'?[]:(Array.isArray(i.opcOk)?i.opcOk:(DEF_OK[nm(i
 const opcConsta=i=>Array.isArray(i.opcConsta)?i.opcConsta:(DEF_CONSTA[nm(i)]||[]);
 const catDe=i=>i.cat||DEF_CAT[nm(i)]||'doc';
 const lst=s=>String(s).split(',').map(x=>x.trim()).filter(Boolean);
+const fd=d=>new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const fdt=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 
 /* ---------- INIT ---------- */
 async function init(){
@@ -290,7 +308,7 @@ async function init(){
     try{REGIONAIS=(await api('regionais?select=id,nome&order=nome.asc'))||[];}catch(e){REGIONAIS=[];av.push('regionais');}
     setSync(av.length?'error':'ok',`✓ Conectado — ${DB.length} checklist(s)`+(av.length?` — tabela(s) não encontrada(s): ${av.join(', ')} (rode o SQL)`:''));
     $('loading').classList.add('hide');
-    populateSelects();
+    populateSelects();setModalidade();
   }catch(e){
     console.error(e);setSync('error','⚠ Erro de conexão — '+e.message);$('loading').classList.add('hide');
     $('area').innerHTML=`<div class="errc"><h3 style="color:var(--red);margin-bottom:8px">Erro de conexão</h3><p style="margin-bottom:14px;color:var(--text2)">Não foi possível conectar ao banco de dados. Verifique a internet e tente novamente.</p><button class="btn3" onclick="init()">Tentar novamente</button></div>`;
@@ -298,11 +316,14 @@ async function init(){
 }
 async function loadHist(){
   const base='analises?select=id,criado_em,analista,motorista,placa,checklist_nome,grupo,resultado,divergencias';
-  try{HIST=(await api(base+',regional,tipo_embarque&order=criado_em.desc&limit=2000'))||[];}
-  catch(e){try{HIST=(await api(base+'&order=criado_em.desc&limit=2000'))||[];}catch(e2){HIST=[];toast('Histórico indisponível — rode o SQL das tabelas','error');}}
+  const ext=[',regional,tipo_embarque,cadastro_id,etapa,resolvidas,finalizado',',regional,tipo_embarque',''];
+  for(const x of ext){
+    try{HIST=(await api(base+x+'&order=criado_em.desc&limit=2000'))||[];return;}catch(e){}
+  }
+  HIST=[];toast('Histórico indisponível — rode o SQL das tabelas','error');
 }
 
-/* ---------- navegação e acesso ---------- */
+/* ---------- acesso e navegação ---------- */
 function entrar(){
   if($('lg-pw').value!==ADMIN_SENHA){$('lg-err').style.display='block';return;}
   ADM=true;$('login').classList.remove('open');$('sair').style.display='';
@@ -333,6 +354,14 @@ function filtrarPGRs(){
   const g=$('sel-grupo').value,l=g?DB.filter(p=>p.grupo===g):DB,c=$('sel-pgr').value;
   $('sel-pgr').innerHTML='<option value="">— Selecione o checklist —</option>'+l.map(p=>`<option value="${esc(p.id)}"${p.id===c?' selected':''}>${esc(p.nome)}</option>`).join('');
 }
+function setModalidade(){
+  const r=$('sel-mod').value==='reanalise';
+  document.querySelectorAll('.f-nova').forEach(e=>e.style.display=r?'none':'');
+  $('btn-iniciar').style.display=r?'none':'';$('btn-buscar').style.display=r?'':'none';
+  $('tit-ana').textContent=r?'Reanálise':'Nova análise';
+  $('sub-ana').textContent=r?'Puxe a análise anterior da placa e trate somente as pendências':'Selecione a operação para carregar o crivo de verificação';
+  A=null;REAN_O=null;$('area').innerHTML='';$('re-res').innerHTML='';
+}
 function iniciarAnalise(){
   const an=$('sel-analista').value,rg=$('sel-reg').value,id=$('sel-pgr').value,mot=$('inp-motorista').value.trim(),pl=$('inp-placa').value.trim().toUpperCase();
   if(!an)return toast('Selecione o analista responsável','error');
@@ -340,12 +369,65 @@ function iniciarAnalise(){
   if(!id)return toast('Selecione um checklist para continuar','error');
   if(!mot||!pl)return toast('Informe motorista e placa','error');
   const pgr=DB.find(p=>p.id===id);if(!pgr)return;
-  A={pgr:JSON.parse(JSON.stringify(pgr)),analista:an,regional:rg,tipo:$('sel-tipo').value,motorista:mot,placa:pl,resp:{},obs:{},mot:{},okOpt:{},negOpt:{},erros:{},hid:null};
+  A={pgr:clone(pgr),analista:an,regional:rg,tipo:$('sel-tipo').value,motorista:mot,placa:pl,resp:{},obs:{},mot:{},okOpt:{},negOpt:{},erros:{},hid:null,cadastro_id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),etapa:1,rean:null};
   A.pgr.itens.forEach(i=>{if(i.tipo==='isento')A.resp[i.id]='ok';});
   draw();setTimeout(()=>$('area').scrollIntoView({behavior:'smooth'}),100);
 }
+
+/* ---------- REANÁLISE ---------- */
+async function buscarReanalise(){
+  const an=$('sel-analista').value,mot=$('inp-motorista').value.trim(),pl=$('inp-placa').value.trim().toUpperCase();
+  if(!an)return toast('Selecione o analista responsável','error');
+  if(!pl)return toast('Informe a placa','error');
+  if(!mot)return toast('Informe o nome do motorista','error');
+  A=null;$('area').innerHTML='';
+  $('re-res').innerHTML='<div class="meta" style="margin-top:10px">Buscando...</div>';
+  try{
+    const r=await api(`analises?select=*&placa=eq.${eq(pl)}&order=criado_em.desc&limit=1`);
+    const o=r&&r[0];
+    if(!o){REAN_O=null;$('re-res').innerHTML=`<div class="recard">Nenhuma análise anterior encontrada para a placa <b>${esc(pl)}</b>. Use <b>Nova análise</b>.</div>`;return;}
+    REAN_O=o;
+    const dif=(o.motorista||'').trim().toUpperCase()!==mot.toUpperCase();
+    const fin=o.finalizado===true&&o.resultado==='APTO';
+    $('re-res').innerHTML=`<div class="recard"><b>Análise anterior encontrada</b><br>
+      Placa <b>${esc(o.placa)}</b> · ${esc(o.motorista)} · ${esc(o.checklist_nome)}<br>
+      Por <b>${esc(o.analista)}</b> em ${fdt(o.criado_em)} · ${o.etapa>1?'Reanálise nº '+o.etapa:'Análise inicial'} · resultado <b>${esc(o.resultado)}</b> · ${o.divergencias||0} divergência(s)
+      ${dif?`<div class="warnline">⚠ O motorista informado ("${esc(mot)}") é diferente do registrado ("${esc(o.motorista)}"). Será usado o do cadastro anterior.</div>`:''}
+      ${fin?`<div class="warnline">⚠ Esta análise já consta como APTO e sem pendências.</div>`:''}
+      <button class="btn" onclick="carregarRean()">→ Iniciar reanálise</button></div>`;
+  }catch(e){REAN_O=null;$('re-res').innerHTML='';toast('Erro na busca: '+e.message,'error');}
+}
+function prevTxt(i){
+  const c=catDe(i);
+  if(c==='risco')return (A.obs[i.id]||'').trim();
+  if(c==='neg')return A.negOpt[i.id]||'Consta';
+  return motTxt(i)||(A.obs[i.id]||'').trim();
+}
+function carregarRean(){
+  const o=REAN_O,an=$('sel-analista').value;
+  if(!o)return;
+  if(!an)return toast('Selecione o analista responsável','error');
+  const pgr=DB.find(p=>p.id===o.checklist_id);
+  if(!pgr)return toast('O checklist desta análise não existe mais','error');
+  const r=o.respostas||{};
+  A={pgr:clone(pgr),analista:an,regional:o.regional||'—',tipo:$('sel-tipo').value||o.tipo_embarque||'',motorista:o.motorista,placa:o.placa,
+    resp:clone(r.resp||{}),mot:clone(r.mot||{}),obs:clone(r.obs||{}),okOpt:clone(r.okOpt||{}),negOpt:clone(r.negOpt||{}),erros:{},hid:null,
+    cadastro_id:o.cadastro_id||('l'+o.id),etapa:(o.etapa||1)+1,rean:{orig:o,lock:{},prev:{}}};
+  A.pgr.itens.forEach(i=>{
+    const v=A.resp[i.id];
+    if(i.tipo==='isento')A.resp[i.id]='ok';
+    else if(v==='ok')A.rean.lock[i.id]=1;
+    else if(v==='dv')A.rean.prev[i.id]=prevTxt(i)||'—';
+  });
+  $('inp-motorista').value=A.motorista;
+  draw();setTimeout(()=>$('area').scrollIntoView({behavior:'smooth'}),100);
+}
+function reabrir(id){if(A.rean)delete A.rean.lock[id];draw();}
+
+/* ---------- checklist ---------- */
 const itA=id=>A.pgr.itens.find(x=>x.id===id);
 function ans(id,v){
+  if(A.rean&&A.rean.lock[id])return;
   A.resp[id]=v;delete A.erros[id];
   if(v==='ok'){delete A.mot[id];delete A.obs[id];delete A.negOpt[id];}else delete A.okOpt[id];
   draw();
@@ -400,19 +482,25 @@ function motTxt(i){
   return [L.join(', '),outro&&o?'Outro: '+o:''].filter(Boolean).join(' | ');
 }
 function draw(){
-  const it=A.pgr.itens,ok=it.filter(i=>A.resp[i.id]).length,pct=it.length?Math.round(ok/it.length*100):0;
+  const it=A.pgr.itens,R=A.rean,ok=it.filter(i=>A.resp[i.id]).length,pct=it.length?Math.round(ok/it.length*100):0;
   const bc=pct===100?'var(--green)':pct>=60?'var(--gold)':'var(--red)';
-  let h=`<div class="card"><div class="head"><b>${esc(A.pgr.nome)}<span class="badge">${esc(A.pgr.grupo)}</span></b><span class="meta">${esc(A.analista)} · ${esc(A.regional)} · ${esc(A.motorista)} · ${esc(A.placa)} · ${esc(A.tipo||'—')}</span></div>
+  let h=`<div class="card"><div class="head"><b>${esc(A.pgr.nome)}<span class="badge">${esc(A.pgr.grupo)}</span>${R?`<span class="badge re">Reanálise nº ${A.etapa}</span>`:''}</b><span class="meta">${esc(A.analista)} · ${esc(A.regional)} · ${esc(A.motorista)} · ${esc(A.placa)} · ${esc(A.tipo||'—')}</span></div>
   <div class="prog"><div class="pbg"><div class="pf" style="width:${pct}%;background:${bc}"></div></div><span class="meta">${ok}/${it.length}</span></div>
   ${A.pgr.obs?`<div class="alert">⚠ ${esc(A.pgr.obs)}</div>`:''}`;
+  if(R){
+    const o=R.orig;
+    h+=`<div class="recard" style="margin:14px 20px"><b>🔁 REANÁLISE nº ${A.etapa}</b> — análise anterior de <b>${esc(o.analista)}</b> em ${fdt(o.criado_em)} · <b>${Object.keys(R.prev).length}</b> pendência(s) · itens conformes travados (use <b>Reabrir</b> se precisar rever).</div>
+    ${o.nota?`<details class="orig"><summary>Ver nota anterior</summary><pre>${esc(o.nota)}</pre></details>`:''}`;
+  }
   it.forEach(i=>{
-    const r=A.resp[i.id],iso=i.tipo==='isento',c=catDe(i);
+    const r=A.resp[i.id],iso=i.tipo==='isento',c=catDe(i),lk=R&&R.lock[i.id],pv=R&&R.prev[i.id]!==undefined,dis=iso||lk;
     const tc=i.tipo==='obrigatorio'?'t-obr':i.tipo==='condicional'?'t-cond':'t-isen';
     const tl=i.tipo==='obrigatorio'?'Obrigatório':i.tipo==='condicional'?'Condicional':'Isento · pré-marcado';
     const bOk=c==='risco'?'Não possui':c==='neg'?'Conforme · Nada consta':'Conforme',bDv=c==='risco'?'Possui':c==='neg'?'Consta':'Divergente';
-    h+=`<div id="it-${i.id}" class="item ${A.erros[i.id]?'err':''}"><div class="row"><div class="info"><div class="nm">${esc(i.nome)}</div>${i.desc?`<div class="ds">${esc(i.desc)}</div>`:''}<span class="tag ${tc}">${tl}</span>${c==='risco'?'<span class="tag t-int">Observação de risco · vai na nota</span>':''}${c==='neg'?'<span class="tag t-neg">Negativa de cadastro</span>':''}</div>
-    <div class="opts"><button ${iso?'disabled':''} class="${r==='ok'?'ok':''}" onclick="ans('${i.id}','ok')">${bOk}</button><button ${iso?'disabled':''} class="${r==='dv'?(c==='risco'?'rk':'dv'):''}" onclick="ans('${i.id}','dv')">${bDv}</button></div></div>
-    ${r==='dv'?(c==='risco'?riskBlock(i):c==='neg'?negBlock(i):motBlock(i)):''}${r==='ok'&&!iso?okBlock(i):''}</div>`;
+    h+=`<div id="it-${i.id}" class="item${A.erros[i.id]?' err':''}${lk?' locked':''}${pv&&!lk?' pendre':''}"><div class="row"><div class="info"><div class="nm">${esc(i.nome)}</div>${i.desc?`<div class="ds">${esc(i.desc)}</div>`:''}<span class="tag ${tc}">${tl}</span>${c==='risco'?'<span class="tag t-int">Observação de risco · vai na nota</span>':''}${c==='neg'?'<span class="tag t-neg">Negativa de cadastro</span>':''}${lk?`<span class="tag t-lock">🔒 Conferido por ${esc(R.orig.analista)}</span><button class="lockbtn" onclick="reabrir('${i.id}')">Reabrir</button>`:''}${pv?'<span class="tag t-re">Pendência da análise anterior</span>':''}</div>
+    <div class="opts"><button ${dis?'disabled':''} class="${r==='ok'?'ok':''}" onclick="ans('${i.id}','ok')">${bOk}</button><button ${dis?'disabled':''} class="${r==='dv'?(c==='risco'?'rk':'dv'):''}" onclick="ans('${i.id}','dv')">${bDv}</button></div></div>
+    ${pv?`<div class="prevbox">Registrado por ${esc(R.orig.analista)}: ${esc(R.prev[i.id])}</div>`:''}
+    ${!lk&&r==='dv'?(c==='risco'?riskBlock(i):c==='neg'?negBlock(i):motBlock(i)):''}${!dis&&r==='ok'?okBlock(i):''}${lk&&A.okOpt[i.id]?`<div class="meta" style="margin-top:6px">Opção registrada: ${esc(A.okOpt[i.id])}</div>`:''}</div>`;
   });
   h+=`<div class="foot"><button class="btn" onclick="gerar('completa')">Gerar nota e salvar no histórico</button><button class="btn2" onclick="gerar('pendencias')">Somente pendências</button><button class="btn2" onclick="resetAnalise()">Limpar</button></div></div><div id="nota-area"></div>`;
   $('area').innerHTML=h;
@@ -424,28 +512,35 @@ async function gerar(tipo){
     if(!r||(r==='dv'&&dvIncompleto(i))||(r==='ok'&&opcOk(i).length&&!A.okOpt[i.id])){A.erros[i.id]=1;falta++;}
   });
   if(falta){draw();toast(falta+' item(ns) pendente(s) de resposta/observação','error');document.querySelector('.item.err')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
-  const its=A.pgr.itens,dv=its.filter(i=>A.resp[i.id]==='dv');
+  const R=A.rean,its=A.pgr.itens,dv=its.filter(i=>A.resp[i.id]==='dv');
   const oks=its.filter(i=>A.resp[i.id]==='ok'&&catDe(i)!=='risco');
   const dd=dv.filter(i=>catDe(i)==='doc'),dr=dv.filter(i=>catDe(i)==='risco'),negs=dv.filter(i=>catDe(i)==='neg');
+  const resolvidos=R?its.filter(i=>R.prev[i.id]!==undefined&&A.resp[i.id]==='ok'):[];
   const temO=dd.some(i=>i.tipo!=='condicional');
   const res=negs.length?'NÃO INDICADO':temO?'NÃO APTO':dd.length?'AGUARDANDO':'APTO';
   const now=new Date(),lin=i=>{const m=motTxt(i);return `- ${nm(i)}${m?' → '+m+';':''}`;};
   const docs=oks.map(i=>(SM[nm(i)]||(nm(i).slice(0,22).toUpperCase()+': ok'))+(A.okOpt[i.id]?' ('+A.okOpt[i.id]+')':'')).join(' | ');
-  const pend=tipo==='pendencias'&&(dv.length>0);
-  let t=(pend?'⚠️ PENDÊNCIAS — ':'📋 NOTA DE ANÁLISE — ')+A.pgr.nome.trim().toUpperCase()+'\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-  t+=`Analista: ${A.analista}  |  ${now.toLocaleString('pt-BR')}\nTipo do embarque: ${A.tipo||'—'}\nRegional: ${A.regional}\nMotorista: ${A.motorista}  |  Composição: ${A.placa}\n`;
-  if(!pend)t+=`\nDOC: ${docs}\n`;
+  const pend=tipo==='pendencias'&&dv.length>0;
+  let t=(R?'🔁 REANÁLISE nº '+A.etapa+' — ':pend?'⚠️ PENDÊNCIAS — ':'📋 NOTA DE ANÁLISE — ')+A.pgr.nome.trim().toUpperCase()+'\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  t+=`Analista: ${A.analista}  |  ${now.toLocaleString('pt-BR')}\n`;
+  if(R)t+=`Análise anterior: ${R.orig.analista} em ${new Date(R.orig.criado_em).toLocaleString('pt-BR')}\n`;
+  t+=`Tipo do embarque: ${A.tipo||'—'}\nRegional: ${A.regional}\nMotorista: ${A.motorista}  |  Composição: ${A.placa}\n`;
+  if(!pend)t+=`\nDOC: ${docs||'—'}\n`;
+  if(resolvidos.length)t+=`\nRESOLVIDO NA REANÁLISE:\n\n${resolvidos.map(i=>`- ${nm(i)}${A.okOpt[i.id]?' → '+A.okOpt[i.id]:''};`).join('\n')}\n`;
   if(dd.length)t+=`\nPENDENTE:\n\n${dd.map(lin).join('\n')}\n`;
   if(dr.length)t+=`\nOBSERVAÇÃO DE RISCO:\n\n${dr.map(i=>`- ${nm(i)} → ${(A.obs[i.id]||'').trim()};`).join('\n')}\n`;
   t+='\n'+(negs.length?'❌ NÃO INDICADO AO EMBARQUE — dúvidas consultar o gestor.':temO?'⚠️ FAVOR CORRIGIR AS PENDÊNCIAS E RETORNAR O CADASTRO PARA REABERTO.':dd.length?'⚠️ AGUARDANDO — verificar itens condicionais com gestor.':dr.length?'⚠️ POSSUI OBSERVAÇÃO DE RISCO — EMBARCADOR DEVE CONFIRMAR CIÊNCIA E DE ACORDO PARA SEGUIR COM O EMBARQUE.':'✅ Perfil ADEQUADO AO RISCO — liberação recomendada.');
-  const row={checklist_id:A.pgr.id,checklist_nome:A.pgr.nome,grupo:A.pgr.grupo,analista:A.analista,motorista:A.motorista,placa:A.placa,resultado:res,divergencias:dv.length,respostas:{resp:A.resp,mot:A.mot,obs:A.obs,okOpt:A.okOpt,negOpt:A.negOpt},nota:t,regional:A.regional,tipo_embarque:A.tipo||null};
+  const penD=dv.map(i=>{const c=catDe(i);return {id:i.id,nome:nm(i),cat:c,motivo:c==='doc'?motTxt(i):c==='risco'?(A.obs[i.id]||'').trim():(A.negOpt[i.id]||'')};});
+  const resolv=resolvidos.map(i=>({id:i.id,nome:nm(i),em:now.toISOString(),por:A.analista}));
+  const fin=dd.length===0||negs.length>0;
+  const row={checklist_id:A.pgr.id,checklist_nome:A.pgr.nome,grupo:A.pgr.grupo,analista:A.analista,motorista:A.motorista,placa:A.placa,resultado:res,divergencias:dv.length,respostas:{resp:A.resp,mot:A.mot,obs:A.obs,okOpt:A.okOpt,negOpt:A.negOpt},nota:t,regional:A.regional,tipo_embarque:A.tipo||null,cadastro_id:A.cadastro_id,etapa:A.etapa,pendencias:penD,resolvidas:resolv,finalizado:fin,finalizado_em:fin?now.toISOString():null};
   let salvo=true;
   const grava=async r=>{
     if(A.hid)await api(`analises?id=eq.${eq(A.hid)}`,{method:'PATCH',body:JSON.stringify(r)});
     else{const x=await api('analises',{method:'POST',prefer:'return=representation',body:JSON.stringify(r)});A.hid=x&&x[0]&&x[0].id;}
   };
   try{await grava(row);}
-  catch(e){try{const {regional,tipo_embarque,...r2}=row;await grava(r2);}catch(e2){salvo=false;console.error(e2);}}
+  catch(e){try{const {regional,tipo_embarque,cadastro_id,etapa,pendencias,resolvidas,finalizado,finalizado_em,...r2}=row;await grava(r2);}catch(e2){salvo=false;console.error(e2);}}
   mostrarNota(t,salvo,negs);
 }
 function mostrarNota(texto,salvo,negs){
@@ -462,7 +557,7 @@ function copiarNota(){
   const fb=()=>{const ta=document.createElement('textarea');ta.value=full;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Nota copiada!');}catch(e){toast('Copie manualmente','error');}ta.remove();};
   navigator.clipboard?navigator.clipboard.writeText(full).then(()=>toast('Nota copiada!')).catch(fb):fb();
 }
-function resetAnalise(){A=null;$('area').innerHTML='';$('sel-pgr').value='';$('inp-motorista').value='';$('inp-placa').value='';$('sel-tipo').value='';}
+function resetAnalise(){A=null;REAN_O=null;$('area').innerHTML='';$('re-res').innerHTML='';$('sel-pgr').value='';$('inp-motorista').value='';$('inp-placa').value='';$('sel-tipo').value='';}
 
 /* ---------- HISTÓRICO ---------- */
 function fillHistSel(){
@@ -472,24 +567,24 @@ function fillHistSel(){
 }
 const rcls=r=>r==='APTO'?'r-ok':r==='NÃO APTO'?'r-no':r==='NÃO INDICADO'?'r-ni':'r-wa';
 function drawHist(){
-  const an=$('h-an').value,rg=$('h-reg').value,per=+$('h-per').value,rs=$('h-res').value,q=$('h-q').value.trim().toLowerCase();
+  const an=$('h-an').value,rg=$('h-reg').value,per=+$('h-per').value,rs=$('h-res').value,md=$('h-mod').value,q=$('h-q').value.trim().toLowerCase();
   const lim=new Date();lim.setHours(0,0,0,0);if(per<9999)lim.setDate(lim.getDate()-(per===0?0:per-1));else lim.setFullYear(2000);
-  const L=HIST.filter(h=>(!an||h.analista===an)&&(!rg||h.regional===rg)&&new Date(h.criado_em)>=lim&&(!rs||h.resultado===rs)&&(!q||(h.placa||'').toLowerCase().includes(q)||(h.motorista||'').toLowerCase().includes(q)));
-  const tot=L.length,apt=L.filter(h=>h.resultado==='APTO').length,nao=L.filter(h=>h.resultado==='NÃO APTO'||h.resultado==='NÃO INDICADO').length,pls=new Set(L.map(h=>h.placa)).size;
+  const L=HIST.filter(h=>(!an||h.analista===an)&&(!rg||h.regional===rg)&&new Date(h.criado_em)>=lim&&(!rs||h.resultado===rs)&&(!md||(md==='re'?h.etapa>1:!(h.etapa>1)))&&(!q||(h.placa||'').toLowerCase().includes(q)||(h.motorista||'').toLowerCase().includes(q)));
+  const tot=L.length,apt=L.filter(h=>h.resultado==='APTO').length,nao=L.filter(h=>h.resultado==='NÃO APTO'||h.resultado==='NÃO INDICADO').length,pls=new Set(L.map(h=>h.placa)).size,rea=L.filter(h=>h.etapa>1).length;
   const cnt={};HIST.forEach(h=>cnt[h.placa]=(cnt[h.placa]||0)+1);
   const por={};ANALISTAS.forEach(a=>por[a.nome]={a:0,n:0});
   L.forEach(h=>{const p=por[h.analista]=por[h.analista]||{a:0,n:0};h.resultado==='APTO'?p.a++:p.n++;});
   const mx=Math.max(1,...Object.values(por).map(p=>p.a+p.n));
   const bars=Object.entries(por).sort((x,y)=>(y[1].a+y[1].n)-(x[1].a+x[1].n)).map(([n,p])=>`<div class="bar-row" data-n="${esc(n)}" onclick="$('h-an').value=this.dataset.n;drawHist()"><span class="n">${esc(n)}</span><div class="tr"><div class="a" style="width:${p.a/mx*100}%"></div><div class="b" style="width:${p.n/mx*100}%"></div></div><span class="c">${p.a+p.n} placas</span></div>`).join('')||'<div class="empty">Sem analistas</div>';
   const dias=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);dias.push({l:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}),n:L.filter(h=>new Date(h.criado_em).toDateString()===d.toDateString()).length});}
-  const md=Math.max(1,...dias.map(d=>d.n));
-  const chart=dias.map(d=>`<div class="day"><b>${d.n}</b><div class="bx" style="height:${d.n/md*85}%"></div><span>${d.l}</span></div>`).join('');
-  const rows=L.map(h=>`<tr><td>${new Date(h.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(h.analista)}</td><td><span class="plate">${esc(h.placa)}</span>${cnt[h.placa]>1?`<span class="rep">${cnt[h.placa]}x</span>`:''}</td><td>${esc(h.motorista)}</td><td>${esc(h.regional||'—')}</td><td>${esc(h.checklist_nome)}</td><td>${esc(h.tipo_embarque||'—')}</td><td><span class="res ${rcls(h.resultado)}">${esc(h.resultado)}${h.divergencias?' · '+h.divergencias+' div.':''}</span></td></tr>`).join('');
-  $('hist-body').innerHTML=`<div class="kpis"><div class="kpi"><div class="v">${tot}</div><div class="l">Análises</div></div><div class="kpi"><div class="v" style="color:var(--green)">${apt}</div><div class="l">Aptas</div></div><div class="kpi"><div class="v" style="color:var(--red)">${nao}</div><div class="l">Não aptas / não indicadas</div></div><div class="kpi"><div class="v">${pls}</div><div class="l">Placas distintas</div></div></div>
+  const mxd=Math.max(1,...dias.map(d=>d.n));
+  const chart=dias.map(d=>`<div class="day"><b>${d.n}</b><div class="bx" style="height:${d.n/mxd*85}%"></div><span>${d.l}</span></div>`).join('');
+  const rows=L.map(h=>`<tr><td>${fdt(h.criado_em)}</td><td>${esc(h.analista)}</td><td><span class="plate">${esc(h.placa)}</span>${cnt[h.placa]>1?`<span class="rep">${cnt[h.placa]}x</span>`:''}</td><td>${esc(h.motorista)}</td><td>${esc(h.regional||'—')}</td><td>${esc(h.checklist_nome)}</td><td>${h.etapa>1?`<span class="etp">Reanálise nº ${h.etapa}</span>${(h.resolvidas||[]).length?`<div class="meta">${h.resolvidas.length} resolvida(s)</div>`:''}`:'Análise inicial'}</td><td><span class="res ${rcls(h.resultado)}">${esc(h.resultado)}${h.divergencias?' · '+h.divergencias+' div.':''}</span></td></tr>`).join('');
+  $('hist-body').innerHTML=`<div class="kpis"><div class="kpi"><div class="v">${tot}</div><div class="l">Análises</div></div><div class="kpi"><div class="v" style="color:var(--green)">${apt}</div><div class="l">Aptas</div></div><div class="kpi"><div class="v" style="color:var(--red)">${nao}</div><div class="l">Não aptas / não indicadas</div></div><div class="kpi"><div class="v">${pls}</div><div class="l">Placas distintas</div></div><div class="kpi"><div class="v" style="color:var(--blue)">${rea}</div><div class="l">Reanálises</div></div></div>
   <div class="two"><div class="card"><div class="ct">Placas por analista <span class="meta" style="font-weight:400">(verde apto · vermelho demais)</span></div><div class="pad">${bars}</div></div>
   <div class="card"><div class="ct">Análises por dia (7 dias)</div><div class="pad"><div class="days">${chart}</div></div></div></div>
   <div class="card"><div class="ct" style="padding-bottom:10px">Placas analisadas <span class="meta" style="font-weight:400">· "2x" = placa analisada mais de uma vez</span></div>
-  ${tot?`<div class="scroll"><table><thead><tr><th>Data</th><th>Analista</th><th>Placa</th><th>Motorista</th><th>Regional</th><th>Checklist</th><th>Tipo</th><th>Resultado</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">Nenhuma análise no filtro selecionado.</div>'}</div>`;
+  ${tot?`<div class="scroll"><table><thead><tr><th>Data</th><th>Analista</th><th>Placa</th><th>Motorista</th><th>Regional</th><th>Checklist</th><th>Etapa</th><th>Resultado</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">Nenhuma análise no filtro selecionado.</div>'}</div>`;
 }
 
 /* ---------- ADMIN: analistas e regionais ---------- */
@@ -563,7 +658,7 @@ async function aplicarTodos(id){
   try{
     for(const p of DB){
       let ch=p.id===currentPGRId;
-      (p.itens||[]).forEach(x=>{if(nm(x)===nm(i)&&x.id!==i.id){Object.assign(x,JSON.parse(JSON.stringify(cfg)));ch=true;}});
+      (p.itens||[]).forEach(x=>{if(nm(x)===nm(i)&&x.id!==i.id){Object.assign(x,clone(cfg));ch=true;}});
       if(ch)await dbUpdate(p.id,{itens:p.itens,atualizado_em:new Date().toISOString()});
     }
     DB=await dbGet();renderSidebar();renderEditor();toast('Aplicado a todos os checklists');
